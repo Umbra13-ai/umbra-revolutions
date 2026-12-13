@@ -1,8 +1,13 @@
 {
   "Name": "(Custom) Better Sorcerer",
-  "Description": "0 Action Cost for Sorcerer's Zap - No other changes. #STS",
+  "Displayname": "(Custom) Better Sorcerer",
+  "Description": "No Cost for Zap - No electrical damage/effects to teammates.",
   "Longdesc": "",
   "Rules": [
+    {
+      "Rule": "PartyDamageOverridden",
+      "Config": true
+    },
     {
       "Rule": "LevelPropertiesModified",
       "Config": {

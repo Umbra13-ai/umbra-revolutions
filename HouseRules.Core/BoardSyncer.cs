@@ -222,6 +222,15 @@
                     {
                         var targetTile = Traverse.Create(onAbilityUsedEvent).Field<IntPoint2D>("targetTile").Value;
                         Piece wasGrabbed = _gameContext.pieceAndTurnController.FindPieceWithPosition(targetTile);
+                        if (wasGrabbed == null)
+                        {
+                            // The grab has already pulled its target off the tile, so treat it as a moved hero:
+                            // the fog is updated for guests at the end of the action, as for any grabbed hero.
+                            HouseRulesCoreBase.LogDebug($"---Grab--- (target already pulled) {whatUp}");
+                            _isMove = true;
+                            return false;
+                        }
+
                         if (wasGrabbed.IsPlayer())
                         {
                             HouseRulesCoreBase.LogDebug($"---Grab--- {wasGrabbed.GetPieceConfig().PieceNameLocalizationKey} {whatUp}");

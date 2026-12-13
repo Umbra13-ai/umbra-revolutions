@@ -17,9 +17,15 @@
         public override string Description => "Potion Racks loot is adjusted";
 
         private static Dictionary<BoardPieceId, List<AbilityKey>> _globalpotionCards;
+        // Seconds a hero's potion card is waited for after a potion stand is used. A guest's request
+        // arrives after a network round trip; anything older is left alone.
+        private const float PendingSeconds = 20f;
+
+        // Heroes a potion stand has just given a card to (piece id -> time the stand was used), so only
+        // those cards are replaced, however late a guest's request arrives and whatever else happens
+        // in between. A chest card (same card source) for a hero not waiting here is never touched.
+        private static readonly Dictionary<int, float> _pendingPieces = new Dictionary<int, float>();
         private static bool _isActivated;
-        private static int _numPlayers;
-        private static bool _isPotionStand;
         private static int _numAlags;
         private readonly Dictionary<BoardPieceId, List<AbilityKey>> _potionCards;
 
@@ -39,6 +45,7 @@
         protected override void OnDeactivate(Context context)
         {
             _numAlags = 0;
+            _pendingPieces.Clear();
             _isActivated = false;
         }
 
@@ -87,8 +94,13 @@
             var interactable = gameContext.pieceAndTurnController.GetInteractableAtPosition(targetTile);
             if (interactable.type == Interactable.Type.PotionStand)
             {
-                _numPlayers = gameContext.pieceAndTurnController.GetNumberOfPlayerPieces();
-                _isPotionStand = true;
+                // The game gives every hero a card from the stand; each player's game sends the request
+                // for its own hero.
+                var now = UnityEngine.Time.realtimeSinceStartup;
+                foreach (var playerPiece in gameContext.pieceAndTurnController.GetPlayerPieces())
+                {
+                    _pendingPieces[playerPiece.networkID] = now;
+                }
             }
         }
 
@@ -101,18 +113,9 @@
                 return;
             }
 
-            if (!_isPotionStand)
+            if (_pendingPieces.Count == 0)
             {
                 return;
-            }
-
-            if (_numPlayers > 1)
-            {
-                _numPlayers--;
-            }
-            else
-            {
-                _isPotionStand = false;
             }
 
             if (request.type != SerializableEvent.Type.AddCardToPiece)
@@ -125,7 +128,19 @@
             var pieceId = Traverse.Create(addCardToPieceEvent).Field<int>("pieceId").Value;
             var cardSource = Traverse.Create(addCardToPieceEvent).Field<int>("cardSource").Value;
 
-            if (cardSource != (int)MotherTracker.Context.Energy && cardSource != (int)MotherTracker.Context.Chest)
+            // Potion stand cards are sent with the chest card source.
+            if (cardSource != (int)MotherTracker.Context.Chest)
+            {
+                return;
+            }
+
+            if (!_pendingPieces.TryGetValue(pieceId, out var standUsedAt))
+            {
+                return;
+            }
+
+            _pendingPieces.Remove(pieceId);
+            if (UnityEngine.Time.realtimeSinceStartup - standUsedAt > PendingSeconds)
             {
                 return;
             }

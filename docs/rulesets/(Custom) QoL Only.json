@@ -1,0 +1,20 @@
+{
+  "Name": "(Custom) QoL Only",
+  "Displayname": "(Custom) <b><color=#FF0000>Q<color=#FFFF00>o<color=#00FFFF>L <color=#FFFFFF>Only</b>",
+  "Description": "Quality of life changes for playing a better base game.",
+  "Longdesc": "Reviving a fallen hero removes stun and frozen effects.\nHero's abilites can't affect/hurt other heroes or summons.\nBarbarian can hook a lamp and throw it in the same turn.\n",
+  "Rules": [
+    {
+      "Rule": "ReviveRemovesEffects",
+      "Config": true
+    },
+    {
+      "Rule": "GrappleUnhooked",
+      "Config": true
+    },
+    {
+      "Rule": "PartyDamageOverridden",
+      "Config": false
+    }
+  ]
+}

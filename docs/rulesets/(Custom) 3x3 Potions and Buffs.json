@@ -1,16 +1,9 @@
 {
   "Name": "(Custom) 3x3 Potions and Buffs",
+  "Displayname": "(Custom) 3x3 Potions and Buffs",
   "Description": "Heal, Strength, Speed, Adamant, Vitality, Damage Resist, Focus, One More Thing, Antidote, Repair Armor and Bard buffs are 3x3 AOE.",
   "Longdesc": "",
   "Rules": [
-    {
-      "Rule": "LevelPropertiesModified",
-      "Config": {
-        "FloorOneElvenSummoners": 0,
-        "FloorTwoElvenSummoners": 0,
-        "FloorThreeElvenSummoners": 0
-      }
-    },
     {
       "Rule": "AbilityAoeAdjusted",
       "Config": {
@@ -21,9 +14,9 @@
         "VigorPotion": 1,
         "ExtraActionPotion": 1,
         "DamageResistPotion": 1,
-        "ExtraActionPotion": 1,
+        "FreeAP": 1,
         "Antidote": 1,
-        "DamageResistPotion": 1,
+        "Invulnerability": 1,
         "Heal": 1
       }
     },
@@ -34,7 +27,8 @@
         "Speed": false,
         "VigorPotion": false,
         "DamageResistPotion": false,
-        "ExtraActionPotion": false
+        "ExtraActionPotion": false,
+        "FreeAP": false
       }
     }
   ]

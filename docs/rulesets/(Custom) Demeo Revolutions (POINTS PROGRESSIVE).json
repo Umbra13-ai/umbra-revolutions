@@ -1,0 +1,2353 @@
+{
+  "Name": "(Custom) Demeo Revolutions (POINTS PROGRESSIVE)",
+  "Displayname": "(Custom) <color=#00FF00><b>Demeo Revolutions</b></color>\n<color=#FF991C><b>(POINTS PROGRESSIVE)</b></color>",
+  "Description": "Players individually level up based on their actions!",
+  "Longdesc": "- Some NEW maps and many NEW enemies\n- Some already known enemies now have NEW hidden abilities\n- Each enemy (even if the same type) can have different health AND attack damage\n- Each floor's enemy spawns will be a mix of ALL existing adventures with NO respawns\n- Each floor's map will be from a different adventure\n- No Lamps or Antidotes as loot\n- Improved chest, energy (mana), and potion stand loot\n- Hunter's Mark, Invisibility Potions, and Adamant Potions only last 2 for rounds instead of 3\n- Strength, Swiftness, and Magic stats can be increased up to 5 times with potions instead of 3\n- Lamp spawns found throughout each floor are now much more random\n- Pets and charmed creatures will always focus on Hunter's Marked targets\n- Number of chests/stands/fountains/traders per floor changed based on the adventure selected\n- Card energy (mana) gained from attacks and recycling reduced by 25%\n- Healing Potion heals for 5, Water Bottle heals for 2, and Rejuvenation/Fountains heal for 8\n- Reviving a player by any means removes Stunned and Frozen effects\n- Player summons (Ballistas, Detect Enemies, Verochka, etc) inflict effects on enemies who hit them\n- Some abilities (Acid Spit, Sigataur Javelin, Turrets, etc) now have added secondary effects\n- Attacks and critical hits always have a 2% chance to heal players for 1 and 2 health respectively\n- Character marching order is randomized each turn\n- Torches last 15 rounds and placed Torches have 4 health instead of 15\n- Arly Owl's health is now 8 and movement is now 5\n- Arly Owl's panic shot now also Nets non-bosses so they can't move unless they use an ability to do so\n- Elementals, Giant Slimes, and the Elven Queen will counter-attack for 1 when hit with melee damage\n- Each floor's original keyholder start with 1 innate damage resist and 1 counter-attack to melee\n- When a player is holding a key they gain 1 damage resist and 1 counter-attack to melee\n- Most player attacks can't hurt other players or pets\n- All bosses will start with more health, are immune to Hunter's Mark and Barbarian's Net, and have 1 innate damage resist\n- The Elven Queen has new self buffs and abilities to add more of a challenge\n- If playing Roots of Evil the players with javelins will be first in turn order on the LAST floor",
+  "Rules": [
+    {
+      "Rule": "PieceKeyholder",
+      "Config": true
+    },
+    {
+      "Rule": "Revolutions",
+      "Config": 9
+    },
+    {
+      "Rule": "EnemyDoorOpeningEnabled",
+      "Config": true
+    },
+    {
+      "Rule": "GrappleUnhooked",
+      "Config": true
+    },
+    {
+      "Rule": "PieceDownedCountAdjusted",
+      "Config": {
+        "HeroGuardian": 2,
+        "HeroHunter": 2,
+        "HeroBard": 2,
+        "HeroBarbarian": 2,
+        "HeroRogue": 2,
+        "HeroWarlock": 2,
+        "HeroSorcerer": 2
+      }
+    },
+    {
+      "Rule": "PiecePointProgress",
+      "Config": {
+        "KillEnemy": 1,
+        "HurtEnemy": 1,
+        "KillPlayer": -2,
+        "HurtPlayer": -1,
+        "BuffPlayer": 1,
+        "Keyholder": 0,
+        "UnlockDoor": 2,
+        "HurtBoss": 2,
+        "KillBoss": 10,
+        "HurtSelf": -1,
+        "KillSelf": -2,
+        "LootGold": 2,
+        "LootChest": 3,
+        "LootStand": 4,
+        "OpenDoor": 1,
+        "UseFountain": 4,
+        "RevivePlayer": 4,
+        "PVPisOn": false,
+        "Points4Minions": 4,
+        "LevelPercentage": 3.25
+      }
+    },
+    {
+      "Rule": "PieceMagicStatAdded",
+      "Config": {
+        "HeroSorcerer": 1
+      }
+    },
+    {
+      "Rule": "PieceCounterDamage",
+      "Config": {
+        "HeroGuardian": 1,
+        "FireElemental": 1,
+        "IceElemental": 1,
+        "GiantSlime": 1,
+        "ElvenQueen": 1,
+        "Mimic": 1,
+        "Wyvern": 1
+      }
+    },
+    {
+      "Rule": "PieceDamageResist",
+      "Config": [
+        "WarlockMinion",
+        "ElvenQueen",
+        "WizardBoss",
+        "BossTown",
+        "MotherCy",
+        "RootLord",
+        "RatKing"
+      ]
+    },
+    {
+      "Rule": "PieceExtraStatsAdjusted",
+      "Config": {
+        "HeroGuardian": 5,
+        "HeroHunter": 5,
+        "HeroBard": 5,
+        "HeroBarbarian": 5,
+        "HeroRogue": 5,
+        "HeroWarlock": 5,
+        "HeroSorcerer": 5
+      }
+    },
+    {
+      "Rule": "ElvenQueenBuffs",
+      "Config": true
+    },
+    {
+      "Rule": "ElvenQueenSuperBuff",
+      "Config": true
+    },
+    {
+      "Rule": "StatModifiersOverridden",
+      "Config": {
+        "ReplenishArmor": 4
+      }
+    },
+    {
+      "Rule": "GoldPickedUpMultiplied",
+      "Config": 1.0
+    },
+    {
+      "Rule": "PiecePieceTypeListOverridden",
+      "Config": {
+        "Mimic": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "ReptileArcher": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Reptile",
+          "ValidCorruptionTarget"
+        ],
+        "ReptileMutantWizard": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Reptile",
+          "ValidCorruptionTarget"
+        ],
+        "GeneralRonthian": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "TheUnseen": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature"
+        ],
+        "ElvenArcher": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "ElvenHound": [
+          "Creature",
+          "Canine",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "TheUnspoken": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature"
+        ],
+        "GoblinChieftan": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Goblin",
+          "ValidCorruptionTarget"
+        ],
+        "GoblinMadUn": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Goblin",
+          "ValidCorruptionTarget"
+        ],
+        "ScabRat": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Rat",
+          "ValidCorruptionTarget"
+        ],
+        "Spider": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "Rat": [
+          "Creature",
+          "Rat",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "TheUnheard": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Rat",
+          "ValidCorruptionTarget"
+        ],
+        "Slimeling": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "SmallSlime"
+        ],
+        "Thug": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Thief",
+          "ValidCorruptionTarget"
+        ],
+        "ElvenMystic": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "NonTeleportable"
+        ],
+        "ElvenPriest": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature"
+        ],
+        "ElvenSkirmisher": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "EarthElemental": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature"
+        ],
+        "Cavetroll": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget",
+          "TooHeavyToGrapple"
+        ],
+        "BigBoiMutant": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Reptile",
+          "ValidCorruptionTarget",
+          "TooHeavyToGrapple"
+        ],
+        "SilentSentinel": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "TooHeavyToGrapple"
+        ],
+        "ServantOfAlfaragh": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "NonTeleportable",
+          "TooHeavyToGrapple"
+        ],
+        "GiantSlime": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "GiantSlime",
+          "ValidCorruptionTarget"
+        ],
+        "GiantSpider": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget",
+          "TooHeavyToGrapple"
+        ],
+        "ElvenMarauder": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "Gorgon": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "FireElemental": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "ValidCorruptionTarget"
+        ],
+        "IceElemental": [
+          "Creature",
+          "ForestCreature",
+          "DesertCreature",
+          "Brittle"
+        ]
+      }
+    },
+    {
+      "Rule": "PieceConfigAdjusted",
+      "Config": [
+        {
+          "Piece": "Torch",
+          "Property": "StartHealth",
+          "Value": 4.0
+        },
+        {
+          "Piece": "SellswordArbalestierActive",
+          "Property": "StartHealth",
+          "Value": 8.0
+        },
+        {
+          "Piece": "SellswordArbalestierActive",
+          "Property": "MoveRange",
+          "Value": 5.0
+        },
+        {
+          "Piece": "HeroBarbarian",
+          "Property": "StartHealth",
+          "Value": 7.0
+        },
+        {
+          "Piece": "HeroBarbarian",
+          "Property": "CriticalHitDamage",
+          "Value": 9.0
+        },
+        {
+          "Piece": "HeroHunter",
+          "Property": "MoveRange",
+          "Value": 5.0
+        },
+        {
+          "Piece": "HeroRogue",
+          "Property": "MoveRange",
+          "Value": 5.0
+        },
+        {
+          "Piece": "HeroWarlock",
+          "Property": "StartHealth",
+          "Value": 6.0
+        },
+        {
+          "Piece": "HeroBard",
+          "Property": "StartHealth",
+          "Value": 7.0
+        },
+        {
+          "Piece": "HeroGuardian",
+          "Property": "StartHealth",
+          "Value": 8.0
+        },
+        {
+          "Piece": "HeroRogue",
+          "Property": "StartHealth",
+          "Value": 7.0
+        },
+        {
+          "Piece": "HeroHunter",
+          "Property": "StartHealth",
+          "Value": 7.0
+        },
+        {
+          "Piece": "HeroSorcerer",
+          "Property": "StartHealth",
+          "Value": 6.0
+        },
+        {
+          "Piece": "HeroSorcerer",
+          "Property": "AttackDamage",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroSorcerer",
+          "Property": "CriticalHitDamage",
+          "Value": 3.0
+        },
+        {
+          "Piece": "HeroWarlock",
+          "Property": "AttackDamage",
+          "Value": 2.0
+        },
+        {
+          "Piece": "HeroWarlock",
+          "Property": "CriticalHitDamage",
+          "Value": 5.0
+        },
+        {
+          "Piece": "HeroHunter",
+          "Property": "AttackDamage",
+          "Value": 2.0
+        },
+        {
+          "Piece": "HeroBard",
+          "Property": "AttackDamage",
+          "Value": 2.0
+        },
+        {
+          "Piece": "HeroBard",
+          "Property": "CriticalHitDamage",
+          "Value": 5.0
+        },
+        {
+          "Piece": "HeroGuardian",
+          "Property": "CriticalHitDamage",
+          "Value": 7.0
+        },
+        {
+          "Piece": "HeroRogue",
+          "Property": "CriticalHitDamage",
+          "Value": 8.0
+        },
+        {
+          "Piece": "HeroHunter",
+          "Property": "CriticalHitDamage",
+          "Value": 5.0
+        },
+        {
+          "Piece": "Mimic",
+          "Property": "BerserkBelowHealth",
+          "Value": 0.75
+        },
+        {
+          "Piece": "Mimic",
+          "Property": "StartHealth",
+          "Value": 42.0
+        },
+        {
+          "Piece": "Mimic",
+          "Property": "StartArmor",
+          "Value": 5.0
+        },
+        {
+          "Piece": "Mimic",
+          "Property": "AttackDamage",
+          "Value": 5.0
+        },
+        {
+          "Piece": "Mimic",
+          "Property": "MoveRange",
+          "Value": 3.0
+        },
+        {
+          "Piece": "WarlockMinion",
+          "Property": "MoveRange",
+          "Value": 10.0
+        },
+        {
+          "Piece": "WarlockMinion",
+          "Property": "ActionPoint",
+          "Value": 3.0
+        },
+        {
+          "Piece": "Verochka",
+          "Property": "StartHealth",
+          "Value": 7.0
+        },
+        {
+          "Piece": "Tornado",
+          "Property": "ActionPoint",
+          "Value": 2.0
+        },
+        {
+          "Piece": "Tornado",
+          "Property": "AliveForRounds",
+          "Value": 2.0
+        },
+        {
+          "Piece": "Barricade",
+          "Property": "StartHealth",
+          "Value": 8.0
+        },
+        {
+          "Piece": "MonsterBait",
+          "Property": "StartHealth",
+          "Value": 12.0
+        },
+        {
+          "Piece": "ElvenQueen",
+          "Property": "StartHealth",
+          "Value": 75.0
+        },
+        {
+          "Piece": "BossTown",
+          "Property": "StartHealth",
+          "Value": 167.0
+        },
+        {
+          "Piece": "RootLord",
+          "Property": "StartHealth",
+          "Value": 85.0
+        },
+        {
+          "Piece": "MotherCy",
+          "Property": "StartHealth",
+          "Value": 70.0
+        },
+        {
+          "Piece": "RatKing",
+          "Property": "StartHealth",
+          "Value": 142.0
+        },
+        {
+          "Piece": "WizardBoss",
+          "Property": "StartHealth",
+          "Value": 160.0
+        },
+        {
+          "Piece": "Wyvern",
+          "Property": "StartHealth",
+          "Value": 42.0
+        },
+        {
+          "Piece": "Wyvern",
+          "Property": "MoveRange",
+          "Value": 4.0
+        },
+        {
+          "Piece": "Wyvern",
+          "Property": "BarkArmor",
+          "Value": 2.0
+        },
+        {
+          "Piece": "Wyvern",
+          "Property": "BerserkBelowHealth",
+          "Value": 0.75
+        },
+        {
+          "Piece": "EarthElemental",
+          "Property": "AttackDamage",
+          "Value": 2.0
+        },
+        {
+          "Piece": "EarthElemental",
+          "Property": "PowerIndex",
+          "Value": 1.0
+        },
+        {
+          "Piece": "SilentSentinel",
+          "Property": "PowerIndex",
+          "Value": 4.0
+        },
+        {
+          "Piece": "Wyvern",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "Mimic",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "Brookmare",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "BigBoiMutant",
+          "Property": "PowerIndex",
+          "Value": 4.0
+        },
+        {
+          "Piece": "Cavetroll",
+          "Property": "PowerIndex",
+          "Value": 4.0
+        },
+        {
+          "Piece": "ElvenMarauder",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "GiantSlime",
+          "Property": "PowerIndex",
+          "Value": 2.0
+        },
+        {
+          "Piece": "GiantSpider",
+          "Property": "PowerIndex",
+          "Value": 2.0
+        },
+        {
+          "Piece": "Sigataur",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "RootGolem",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "ServantOfAlfaragh",
+          "Property": "PowerIndex",
+          "Value": 3.0
+        },
+        {
+          "Piece": "SilentSentinel",
+          "Property": "BerserkBelowHealth",
+          "Value": 0.5
+        },
+        {
+          "Piece": "RootGolem",
+          "Property": "BerserkBelowHealth",
+          "Value": 0.5
+        },
+        {
+          "Piece": "Gorgon",
+          "Property": "BerserkBelowHealth",
+          "Value": 0.5
+        },
+        {
+          "Piece": "ScabRat",
+          "Property": "BerserkBelowHealth",
+          "Value": 0.5
+        }
+      ]
+    },
+    {
+      "Rule": "CourageShantyAddsHp",
+      "Config": 1
+    },
+    {
+      "Rule": "ReviveRemovesEffects",
+      "Config": true
+    },
+    {
+      "Rule": "TileEffectDurationOverridden",
+      "Config": {
+        "Gas": 3,
+        "Acid": 2,
+        "Web": 3,
+        "Water": 4,
+        "Corruption": 5
+      }
+    },
+    {
+      "Rule": "MyMonsterDeckOverridden",
+      "Config": {
+        "EntranceDeckFloor1": {
+          "EmptySandPile": 2,
+          "LargeCorruption": 1,
+          "ReptileArcher": 1,
+          "ReptileMutantWizard": 1,
+          "SmallCorruption": 1,
+          "GeneralRonthian": 1,
+          "TheUnseen": 2,
+          "ElvenArcher": 1,
+          "ElvenHound": 2,
+          "RootHound": 2,
+          "TheUnspoken": 2,
+          "Bandit": 2,
+          "DruidArcher": 1,
+          "DruidHoundMaster": 1,
+          "GoblinChieftan": 1,
+          "GoblinMadUn": 1,
+          "RootBeast": 1,
+          "ScabRat": 2,
+          "Spider": 2,
+          "Rat": 1,
+          "SpiderEgg": 1,
+          "RatNest": 1,
+          "TheUnheard": 2,
+          "Slimeling": 1,
+          "Thug": 2,
+          "ElvenMystic": 1,
+          "ElvenPriest": 1,
+          "ElvenSkirmisher": 1,
+          "GoblinFighter": 1,
+          "GoblinRanger": 2,
+          "CultMemberElder": 2,
+          "RootMage": 1,
+          "KillerBee": 2,
+          "ChestGoblin": 1,
+          "Sigataur": 1,
+          "GiantSlime": 2,
+          "FireElemental": 1,
+          "ElvenMarauder": 1,
+          "IceElemental": 2,
+          "GiantSpider": 1,
+          "Cavetroll": 1,
+          "BigBoiMutant": 1,
+          "SilentSentinel": 1,
+          "ServantOfAlfaragh": 2
+        },
+        "ExitDeckFloor1": {
+          "ElvenSpearman": 2,
+          "ReptileArcher": 1,
+          "ReptileMutantWizard": 1,
+          "SmallCorruption": 1,
+          "GeneralRonthian": 1,
+          "TheUnseen": 2,
+          "ElvenArcher": 1,
+          "ElvenHound": 1,
+          "RootHound": 1,
+          "Bandit": 1,
+          "DruidArcher": 1,
+          "DruidHoundMaster": 1,
+          "GoblinChieftan": 1,
+          "GoblinMadUn": 2,
+          "RootBeast": 1,
+          "ScabRat": 2,
+          "Spider": 1,
+          "Rat": 1,
+          "TheUnheard": 2,
+          "Slimeling": 1,
+          "Thug": 1,
+          "ElvenPriest": 1,
+          "ElvenSkirmisher": 1,
+          "GoblinFighter": 1,
+          "GoblinRanger": 1,
+          "SpiderEgg": 1,
+          "RatNest": 1,
+          "CultMemberElder": 1,
+          "RootMage": 1,
+          "KillerBee": 1,
+          "EarthElemental": 1,
+          "Cavetroll": 2,
+          "ElvenMarauder": 2,
+          "Sigataur": 2,
+          "GiantSlime": 2,
+          "RootGolem": 2,
+          "Brookmare": 1,
+          "Gorgon": 1,
+          "SilentSentinel": 1,
+          "BigBoiMutant": 1,
+          "ServantOfAlfaragh": 1
+        },
+        "EntranceDeckFloor2": {
+          "EmptySandPile": 1,
+          "ElvenSpearman": 2,
+          "LargeCorruption": 2,
+          "ReptileArcher": 1,
+          "ReptileMutantWizard": 1,
+          "GoldSandPile": 1,
+          "SmallCorruption": 1,
+          "GeneralRonthian": 1,
+          "TheUnseen": 2,
+          "ElvenArcher": 2,
+          "ElvenHound": 2,
+          "RootHound": 2,
+          "TheUnspoken": 2,
+          "Bandit": 2,
+          "DruidArcher": 1,
+          "DruidHoundMaster": 1,
+          "GoblinChieftan": 1,
+          "GoblinMadUn": 1,
+          "RootBeast": 1,
+          "ScabRat": 2,
+          "Spider": 2,
+          "Rat": 1,
+          "SpiderEgg": 1,
+          "RatNest": 1,
+          "TheUnheard": 2,
+          "Slimeling": 1,
+          "Thug": 2,
+          "ElvenMystic": 2,
+          "ElvenPriest": 1,
+          "ElvenSkirmisher": 1,
+          "GoblinFighter": 1,
+          "GoblinRanger": 2,
+          "CultMemberElder": 2,
+          "RootMage": 1,
+          "KillerBee": 2,
+          "EarthElemental": 2,
+          "Sigataur": 1,
+          "GiantSlime": 1,
+          "FireElemental": 1,
+          "IceElemental": 1,
+          "ElvenMarauder": 1,
+          "GiantSpider": 2,
+          "Cavetroll": 1,
+          "Gorgon": 1,
+          "Brookmare": 1,
+          "SilentSentinel": 1,
+          "BigBoiMutant": 1,
+          "ServantOfAlfaragh": 1
+        },
+        "ExitDeckFloor2": {
+          "ScarabSandPile": 1,
+          "ElvenSpearman": 2,
+          "ReptileArcher": 1,
+          "ReptileMutantWizard": 1,
+          "SmallCorruption": 1,
+          "GeneralRonthian": 1,
+          "TheUnseen": 1,
+          "ElvenArcher": 2,
+          "ElvenHound": 1,
+          "RootHound": 1,
+          "Bandit": 1,
+          "DruidArcher": 1,
+          "DruidHoundMaster": 1,
+          "GoblinChieftan": 1,
+          "GoblinMadUn": 2,
+          "RootBeast": 1,
+          "ScabRat": 2,
+          "Spider": 1,
+          "Rat": 1,
+          "TheUnheard": 2,
+          "Slimeling": 1,
+          "Thug": 1,
+          "ElvenPriest": 1,
+          "ElvenSkirmisher": 1,
+          "GoblinFighter": 1,
+          "GoblinRanger": 1,
+          "CultMemberElder": 1,
+          "RootMage": 1,
+          "KillerBee": 2,
+          "ChestGoblin": 1,
+          "EarthElemental": 1,
+          "Sigataur": 2,
+          "GiantSlime": 2,
+          "FireElemental": 1,
+          "ElvenMarauder": 1,
+          "IceElemental": 1,
+          "GiantSpider": 2,
+          "Cavetroll": 2,
+          "RootGolem": 2,
+          "Brookmare": 2,
+          "Gorgon": 1,
+          "SilentSentinel": 2,
+          "BigBoiMutant": 1,
+          "ServantOfAlfaragh": 2
+        },
+        "BossDeck": {
+          "ReptileArcher": 1,
+          "ReptileMutantWizard": 1,
+          "GeneralRonthian": 1,
+          "TheUnseen": 1,
+          "ElvenArcher": 2,
+          "ElvenHound": 1,
+          "RootHound": 1,
+          "TheUnspoken": 1,
+          "DruidArcher": 1,
+          "DruidHoundMaster": 1,
+          "GoblinChieftan": 1,
+          "GoblinMadUn": 2,
+          "RootBeast": 1,
+          "ScabRat": 2,
+          "Spider": 1,
+          "Rat": 1,
+          "TheUnheard": 2,
+          "Slimeling": 1,
+          "Thug": 1,
+          "ElvenMystic": 1,
+          "ElvenPriest": 1,
+          "ElvenSkirmisher": 1,
+          "CultMemberElder": 2,
+          "RootMage": 1,
+          "KillerBee": 1,
+          "EarthElemental": 1,
+          "Sigataur": 2,
+          "GiantSlime": 2,
+          "FireElemental": 1,
+          "ElvenMarauder": 2,
+          "IceElemental": 2,
+          "GiantSpider": 2,
+          "Cavetroll": 2,
+          "RootGolem": 2,
+          "Brookmare": 2,
+          "Gorgon": 2,
+          "SilentSentinel": 1,
+          "BigBoiMutant": 1,
+          "ServantOfAlfaragh": 1
+        },
+        "KeyHolderFloor1": "Mimic",
+        "KeyHolderFloor2": "Wyvern"
+      }
+    },
+    {
+      "Rule": "StartCardsModified",
+      "Config": {
+        "HeroWarlock": [
+          {
+            "Card": "GuidingLight",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Implode",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "MissileSwarm",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Deflect",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "MagicMissile",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "MagicMissile",
+            "ReplenishFrequency": 1
+          }
+        ],
+        "HeroBard": [
+          {
+            "Card": "StrengthenCourage",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Tornado",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "SongOfRecovery",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "ShatteringVoice",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "NotesOfConfusion",
+            "ReplenishFrequency": 0
+          }
+        ],
+        "HeroGuardian": [
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Whirlwind",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "PiercingSpear",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Charge",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "WarCry",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "ReplenishArmor",
+            "ReplenishFrequency": 1
+          }
+        ],
+        "HeroHunter": [
+          {
+            "Card": "HunterArrow",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "HunterArrow",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Exterminate",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "PoisonedTip",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "CallCompanion",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "MonsterBait",
+            "ReplenishFrequency": 0
+          }
+        ],
+        "HeroRogue": [
+          {
+            "Card": "Stealth",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Blink",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "PoisonGasGrenade",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "CursedDagger",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Flashbang",
+            "ReplenishFrequency": 0
+          }
+        ],
+        "HeroSorcerer": [
+          {
+            "Card": "Zap",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Fireball",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Freeze",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "SummonElemental",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Banish",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "Overcharge",
+            "ReplenishFrequency": 1
+          }
+        ],
+        "HeroBarbarian": [
+          {
+            "Card": "Grapple",
+            "ReplenishFrequency": 1
+          },
+          {
+            "Card": "Heal",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "GrapplingPush",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "GrapplingSmash",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "GrapplingTotem",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "PlayerLeap",
+            "ReplenishFrequency": 0
+          },
+          {
+            "Card": "ExplodingLampPlaceholder",
+            "ReplenishFrequency": 1
+          }
+        ]
+      }
+    },
+    {
+      "Rule": "CardChestAdditionOverridden",
+      "Config": {
+        "HeroBarbarian": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "Strength",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "GrapplingTotem",
+          "PlayerLeap",
+          "MarkOfVerga",
+          "GrapplingSmash",
+          "GrapplingTotem",
+          "TauntingScream",
+          "PlayerLeap",
+          "MarkOfVerga",
+          "GrapplingPush",
+          "GrapplingSmash",
+          "TauntingScream",
+          "PlayerLeap",
+          "MarkOfVerga",
+          "GrapplingPush",
+          "GrapplingSmash"
+        ],
+        "HeroGuardian": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "Strength",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "BeaconOfHealing",
+          "Whirlwind",
+          "WarCry",
+          "PiercingSpear",
+          "Charge",
+          "BeaconOfHealing",
+          "Whirlwind",
+          "WarCry",
+          "BeaconOfSmite",
+          "PiercingSpear",
+          "Charge",
+          "Whirlwind",
+          "WarCry",
+          "BeaconOfSmite",
+          "PiercingSpear"
+        ],
+        "HeroBard": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "Strength",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "SongOfRecovery",
+          "SongOfResilience",
+          "BlockAbilities",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "SongOfRecovery",
+          "Confuse",
+          "SongOfResilience",
+          "ShatteringVoice",
+          "Tornado",
+          "Confuse",
+          "SongOfRecovery",
+          "SongOfResilience",
+          "ShatteringVoice",
+          "Tornado"
+        ],
+        "HeroHunter": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "Strength",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "Confuse",
+          "NaturesCall",
+          "CallCompanion",
+          "PoisonedTip",
+          "MarkOfAvalon",
+          "MonsterBait",
+          "Confuse",
+          "NaturesCall",
+          "Exterminate",
+          "CallCompanion",
+          "PoisonedTip",
+          "MarkOfAvalon",
+          "Exterminate",
+          "CallCompanion",
+          "MonsterBait"
+        ],
+        "HeroRogue": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "Strength",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "Blink",
+          "PoisonGasGrenade",
+          "CoinFlip",
+          "CursedDagger",
+          "ProximityMine",
+          "Flashbang",
+          "Blink",
+          "PoisonGasGrenade",
+          "CursedDagger",
+          "Flashbang",
+          "Blink",
+          "PoisonGasGrenade",
+          "CursedDagger",
+          "ProximityMine",
+          "Flashbang"
+        ],
+        "HeroSorcerer": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "VigorPotion",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "MagicPotion",
+          "Banish",
+          "Fireball",
+          "Freeze",
+          "Implosion",
+          "Banish",
+          "Fireball",
+          "Freeze",
+          "MagicShield",
+          "MagicWall",
+          "Implosion",
+          "Banish",
+          "Fireball",
+          "Freeze",
+          "MagicWall",
+          "Implosion"
+        ],
+        "HeroWarlock": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Rejuvenation",
+          "VigorPotion",
+          "Speed",
+          "ExtraActionPotion",
+          "GodsFury",
+          "MagicPotion",
+          "Deflect",
+          "GuidingLight",
+          "Implode",
+          "MissileSwarm",
+          "Portal",
+          "Deflect",
+          "GuidingLight",
+          "Implode",
+          "MissileSwarm",
+          "Portal",
+          "Deflect",
+          "GuidingLight",
+          "Implode",
+          "MissileSwarm",
+          "Portal"
+        ]
+      }
+    },
+    {
+      "Rule": "CardEnergyAdditionOverridden",
+      "Config": {
+        "HeroBarbarian": [
+          "Bone",
+          "WebBomb",
+          "MiniBarricade",
+          "GrapplingTotem",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "WaterBottle",
+          "Strength",
+          "LuckPotion",
+          "ScrollElectricity",
+          "MarkOfVerga",
+          "InvisibilityPotion"
+        ],
+        "HeroGuardian": [
+          "Bone",
+          "WebBomb",
+          "MiniBarricade",
+          "BeaconOfSmite",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "WaterBottle",
+          "Strength",
+          "LuckPotion",
+          "ScrollElectricity",
+          "Whirlwind",
+          "InvisibilityPotion"
+        ],
+        "HeroBard": [
+          "Bone",
+          "WebBomb",
+          "MiniBarricade",
+          "Tornado",
+          "FreeAP",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "WaterBottle",
+          "Strength",
+          "LuckPotion",
+          "ScrollElectricity",
+          "Confuse",
+          "InvisibilityPotion"
+        ],
+        "HeroHunter": [
+          "WebBomb",
+          "MiniBarricade",
+          "MonsterBait",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfFireImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "WaterBottle",
+          "Strength",
+          "LuckPotion",
+          "ScrollElectricity",
+          "MarkOfAvalon",
+          "InvisibilityPotion"
+        ],
+        "HeroRogue": [
+          "Bone",
+          "WebBomb",
+          "SwordOfAvalon",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "WaterBottle",
+          "Strength",
+          "LuckPotion",
+          "ScrollElectricity",
+          "Blink",
+          "InvisibilityPotion"
+        ],
+        "HeroSorcerer": [
+          "Bone",
+          "WebBomb",
+          "MiniBarricade",
+          "SummonElemental",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "MagicPotion",
+          "LuckPotion",
+          "ScrollElectricity",
+          "Fireball",
+          "InvisibilityPotion"
+        ],
+        "HeroWarlock": [
+          "Bone",
+          "WebBomb",
+          "MiniBarricade",
+          "Implode",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "ScrollTsunami",
+          "Regroup",
+          "WaterBottle",
+          "MagicPotion",
+          "LuckPotion",
+          "ScrollElectricity",
+          "Portal",
+          "InvisibilityPotion"
+        ]
+      }
+    },
+    {
+      "Rule": "PotionAdditionOverridden",
+      "Config": {
+        "HeroBarbarian": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Strength",
+          "Speed",
+          "VigorPotion"
+        ],
+        "HeroBard": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Strength",
+          "Speed",
+          "VigorPotion"
+        ],
+        "HeroGuardian": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Strength",
+          "Speed",
+          "VigorPotion"
+        ],
+        "HeroHunter": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Strength",
+          "Speed",
+          "VigorPotion"
+        ],
+        "HeroRogue": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Strength",
+          "Speed",
+          "VigorPotion"
+        ],
+        "HeroSorcerer": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "MagicPotion",
+          "Speed",
+          "VigorPotion"
+        ],
+        "HeroWarlock": [
+          "DamageResistPotion",
+          "InvisibilityPotion",
+          "Invulnerability",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "MagicPotion",
+          "Speed",
+          "VigorPotion"
+        ]
+      }
+    },
+    {
+      "Rule": "StatusEffectConfig",
+      "Config": [
+        {
+          "effectStateType": "Torch",
+          "durationTurns": 15,
+          "tickWhen": "EndTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "TorchPlayer",
+          "durationTurns": 15,
+          "tickWhen": "EndTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "FireImmunity",
+          "durationTurns": 12,
+          "tickWhen": "StartTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "IceImmunity",
+          "durationTurns": 12,
+          "tickWhen": "StartTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "Invulnerable3",
+          "durationTurns": 2,
+          "tickWhen": "StartTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "MarkOfAvalon",
+          "durationTurns": 2,
+          "tickWhen": "EndTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "ExtraEnergy",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 2,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Thorns",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "Netted",
+          "durationTurns": 1,
+          "tickWhen": "EndTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "Invisibility",
+          "durationTurns": 2,
+          "tickWhen": "StartTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        },
+        {
+          "effectStateType": "PlayerBerserk",
+          "durationTurns": 1,
+          "tickWhen": "EndTurn",
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0,
+          "tier": 0
+        }
+      ]
+    },
+    {
+      "Rule": "PieceAbilityListOverridden",
+      "Config": {
+        "ElvenMarauder": [
+          "EnemyKnockbackMelee",
+          "EnemyHeal",
+          "Grab"
+        ],
+        "EarthElemental": [
+          "EnemyMelee",
+          "EnemyKnockbackMelee",
+          "EarthShatter",
+          "Grapple"
+        ],
+        "Mimic": [
+          "EnemyMelee",
+          "AcidSpit",
+          "Grapple",
+          "PlayerLeap",
+          "EnemyFrostball",
+          "Zap"
+        ],
+        "RootMage": [
+          "EnemyMelee",
+          "TeleportEnemy",
+          "EnemyFlashbang"
+        ],
+        "ChestGoblin": [
+          "EnemyMelee",
+          "EnemyStealGold",
+          "Net"
+        ],
+        "KillerBee": [
+          "EnemyMelee",
+          "ThornPowder",
+          "Net"
+        ],
+        "CultMemberElder": [
+          "EnemyMelee",
+          "Weaken",
+          "EnemyFireball"
+        ],
+        "Wyvern": [
+          "EnemyMelee",
+          "DiseasedBite",
+          "LightningBolt",
+          "LeapHeavy",
+          "Grapple"
+        ],
+        "SilentSentinel": [
+          "EnemyMelee",
+          "Leap",
+          "Grab"
+        ],
+        "ElvenArcher": [
+          "EnemyMelee",
+          "EnemyArrowSnipe",
+          "EnemyFrostball"
+        ],
+        "ElvenCultist": [
+          "EnemyMelee",
+          "LeechMelee"
+        ],
+        "TheUnseen": [
+          "EnemyMelee",
+          "Zap"
+        ],
+        "ElvenQueen": [
+          "SpawnBossMinions",
+          "LightningBolt",
+          "Shockwave",
+          "EnemyFrostball"
+        ],
+        "GoblinFighter": [
+          "EnemyMelee",
+          "EnemyFlashbang"
+        ],
+        "ElvenSkirmisher": [
+          "EnemyMelee",
+          "EnemyPikeMeleeAttack"
+        ],
+        "GiantSpider": [
+          "EnemyKnockbackMelee",
+          "SpiderWebshot"
+        ],
+        "GiantSlime": [
+          "EnemyMelee",
+          "AcidSpit"
+        ],
+        "ScabRat": [
+          "EnemyMelee",
+          "DiseasedBite"
+        ],
+        "RootGolem": [
+          "EnemyMelee",
+          "EnemyKnockbackMelee",
+          "MarkTargetTile"
+        ]
+      }
+    },
+    {
+      "Rule": "PieceBehavioursListOverridden",
+      "Config": {
+        "ElvenSkirmisher": [
+          "Patrol",
+          "AttackPlayer",
+          "PikeAttack"
+        ],
+        "EarthElemental": [
+          "Patrol",
+          "AttackPlayer",
+          "EarthShatter",
+          "RangedAttackHighPrio"
+        ],
+        "Mimic": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedAttackHighPrio"
+        ],
+        "Wyvern": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedAttackHighPrio"
+        ],
+        "RootMage": [
+          "Patrol",
+          "AttackPlayer",
+          "CastOnTeam",
+          "RangedAttackHighPrio"
+        ],
+        "KillerBee": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedAttackHighPrio"
+        ],
+        "ChestGoblin": [
+          "Patrol",
+          "FollowPlayerMeleeAttacker",
+          "AttackAndRetreat",
+          "RangedAttackHighPrio"
+        ],
+        "CultMemberElder": [
+          "Patrol",
+          "AttackAndRetreat",
+          "RangedSpellCaster"
+        ],
+        "SilentSentinel": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedSpellCaster"
+        ],
+        "ElvenArcher": [
+          "Patrol",
+          "RangedSpellCaster",
+          "FollowPlayerRangedAttacker"
+        ],
+        "TheUnseen": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedSpellCaster"
+        ],
+        "GoblinFighter": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedAttackHighPrio"
+        ],
+        "JeweledScarab": [
+          "Patrol",
+          "FleeToFOW"
+        ],
+        "GiantSpider": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedAttackHighPrio"
+        ],
+        "GiantSlime": [
+          "Patrol",
+          "AttackPlayer",
+          "RangedAttackHighPrio"
+        ],
+        "ScabRat": [
+          "Patrol",
+          "Swarm",
+          "AttackPlayer"
+        ],
+        "RootGolem": [
+          "Patrol",
+          "AttackPlayer",
+          "AttackRandomTile"
+        ]
+      }
+    },
+    {
+      "Rule": "PieceImmunityListAdjusted",
+      "Config": {
+        "HeroBarbarian": [
+          "Petrified"
+        ],
+        "HeroSorcerer": [
+          "Stunned"
+        ],
+        "HeroHunter": [
+          "Frozen"
+        ],
+        "Verochka": [
+          "Frozen"
+        ],
+        "HeroGuardian": [
+          "Weaken1Turn",
+          "Weaken2Turns"
+        ],
+        "HeroBard": [
+          "Diseased",
+          "Blinded"
+        ],
+        "HeroRogue": [
+          "Tangled",
+          "Netted"
+        ],
+        "HeroWarlock": [
+          "CorruptedRage",
+          "Undefined"
+        ],
+        "WarlockMinion": [
+          "Blinded",
+          "Disoriented",
+          "Confused",
+          "ConfusedPermanentVisualOnly",
+          "Panic",
+          "CorruptedRage",
+          "Undefined"
+        ],
+        "ElvenQueen": [
+          "Stunned",
+          "Frozen",
+          "Tangled",
+          "Panic",
+          "Blinded",
+          "Confused",
+          "Disoriented",
+          "AbilityBlocked",
+          "Netted"
+        ],
+        "RatKing": [
+          "Stunned",
+          "Frozen",
+          "Panic",
+          "Blinded",
+          "Confused",
+          "Diseased",
+          "Disoriented",
+          "AbilityBlocked",
+          "Netted"
+        ],
+        "RootLord": [
+          "Stunned",
+          "Frozen",
+          "Tangled",
+          "Panic",
+          "Blinded",
+          "MarkOfAvalon",
+          "Confused",
+          "Disoriented",
+          "AbilityBlocked",
+          "Netted"
+        ],
+        "MotherCy": [
+          "Stunned",
+          "Frozen",
+          "Tangled",
+          "Panic",
+          "Blinded",
+          "MarkOfAvalon",
+          "Confused",
+          "Disoriented",
+          "AbilityBlocked",
+          "Netted"
+        ],
+        "WizardBoss": [
+          "Stunned",
+          "Frozen",
+          "Tangled",
+          "Panic",
+          "Blinded",
+          "MarkOfAvalon",
+          "Diseased",
+          "CorruptedRage",
+          "Corruption",
+          "Confused",
+          "Disoriented",
+          "AbilityBlocked",
+          "Netted"
+        ],
+        "BossTown": [
+          "Stunned",
+          "Frozen",
+          "Tangled",
+          "Panic",
+          "Blinded",
+          "MarkOfAvalon",
+          "Confused",
+          "Weaken1Turn",
+          "ConfusedPermanentVisualOnly",
+          "Petrified",
+          "Disoriented",
+          "AbilityBlocked",
+          "Netted"
+        ]
+      }
+    },
+    {
+      "Rule": "ApplyEffectOnHitAdjusted",
+      "Config": {
+        "HealingBeacon": "Diseased",
+        "SwordOfAvalon": "Diseased",
+        "MonsterBait": "Thorns",
+        "SmiteWard": "Diseased",
+        "Verochka": "Panic",
+        "HeroWarlock": "ExposeEnergy",
+        "WarlockMinion": "ExposeEnergy",
+        "Barricade": "Thorns",
+        "EyeOfAvalon": "Confused",
+        "Torch": "Panic",
+        "SellswordArbalestierActive": "Panic"
+      }
+    },
+    {
+      "Rule": "AbilityTargetEffects",
+      "Config": {
+        "Javelin": [
+          "Weaken1Turn"
+        ],
+        "PVPBlink": [
+          "Weaken1Turn",
+          "Disoriented"
+        ],
+        "PanicPowderArrow": [
+          "Panic",
+          "Netted"
+        ],
+        "TurretDamageProjectile": [
+          "Tangled"
+        ],
+        "EnemyTurretDamageProjectile": [
+          "Tangled"
+        ],
+        "TurretHighDamageProjectile": [
+          "Panic",
+          "Blinded"
+        ],
+        "AcidSpit": [
+          "Diseased"
+        ],
+        "TauntingScream": [
+          "Weaken2Turns",
+          "Disoriented"
+        ],
+        "WarCry": [
+          "Panic",
+          "Blinded"
+        ],
+        "ExplodingGasLamp": [
+          "Diseased",
+          "Stunned"
+        ]
+      }
+    },
+    {
+      "Rule": "PieceUseWhenKilledOverridden",
+      "Config": {
+        "ChestGoblin": [
+          "EnemyDropStolenGoods",
+          "DropChest"
+        ],
+        "EarthElemental": [
+          "Explosion"
+        ],
+        "GasLamp": [
+          "PoisonGas",
+          "Overload"
+        ],
+        "Tornado": [
+          "LetItRain"
+        ],
+        "GiantSlime": [
+          "SpawnSlime"
+        ],
+        "GiantSpider": [
+          "SpawnSpiderlings"
+        ],
+        "ScabRat": [
+          "SpawnRat",
+          "SpawnRat"
+        ]
+      }
+    },
+    {
+      "Rule": "AbilityBreaksStealthAdjusted",
+      "Config": {
+        "PoisonGasGrenade": false,
+        "Flashbang": false,
+        "DiseasedBite": false,
+        "PVPFireball": false
+      }
+    },
+    {
+      "Rule": "AbilityActionCostAdjusted",
+      "Config": {
+        "Grab": false,
+        "DeathFlurry": false,
+        "SpellPower": false,
+        "PVPBlink": false,
+        "PVPMissileSwarm": false,
+        "PVPFireball": false,
+        "WaterExplosion": false,
+        "LeapHeavy": false,
+        "SpawnRandomLamp": false,
+        "DeathBeam": false,
+        "CoinFlip": false,
+        "Net": true,
+        "ImplosionExplosionRain": false,
+        "Petrify": false,
+        "AcidSpit": false,
+        "DropChest": false,
+        "Shockwave": false
+      }
+    },
+    {
+      "Rule": "AbilityHealOverridden",
+      "Config": {
+        "Heal": 5,
+        "Rejuvenation": 8,
+        "AltarHeal": 8,
+        "WaterBottle": 2,
+        "TurretHealProjectile": 2
+      }
+    },
+    {
+      "Rule": "BackstabConfigOverridden",
+      "Config": [
+        "HeroBard",
+        "HeroRogue"
+      ]
+    },
+    {
+      "Rule": "EnergyPotion",
+      "Config": {
+        "HeroHunter": "CoinFlip",
+        "HeroSorcerer": "DeathBeam",
+        "HeroBard": "WaterExplosion",
+        "HeroBarbarian": "PVPFireball",
+        "HeroWarlock": "DeathFlurry",
+        "HeroGuardian": "ImplosionExplosionRain",
+        "HeroRogue": "PVPMissileSwarm"
+      }
+    },
+    {
+      "Rule": "TurnOrderRandomized",
+      "Config": true
+    },
+    {
+      "Rule": "FreeHealOnHit",
+      "Config": [
+        "HeroRogue",
+        "HeroWarlock"
+      ]
+    },
+    {
+      "Rule": "FreeHealOnCrit",
+      "Config": [
+        "HeroRogue",
+        "HeroWarlock",
+        "HeroBard"
+      ]
+    },
+    {
+      "Rule": "FreeReplenishablesOnCrit",
+      "Config": [
+        "HeroBarbarian",
+        "HeroBard",
+        "HeroRogue",
+        "HeroGuardian",
+        "HeroSorcerer",
+        "HeroHunter",
+        "HeroWarlock"
+      ]
+    },
+    {
+      "Rule": "FreeActionPointsOnCrit",
+      "Config": [
+        "HeroGuardian",
+        "HeroRogue"
+      ]
+    },
+    {
+      "Rule": "FreeRevolutionsAbilityOnCrit",
+      "Config": {
+        "HeroHunter": "Bone",
+        "HeroSorcerer": "WaterBottle",
+        "HeroBard": "ScarePowder",
+        "HeroBarbarian": "SpawnRandomLamp",
+        "HeroWarlock": "SpellPower"
+      }
+    },
+    {
+      "Rule": "AbilityBackstabAdjusted",
+      "Config": {
+        "NotesOfConfusion": true,
+        "ShatteringVoice": true,
+        "DiseasedBite": true
+      }
+    },
+    {
+      "Rule": "AbilityStealthDamageOverridden",
+      "Config": {
+        "DiseasedBite": 2,
+        "PlayerMelee": 2
+      }
+    },
+    {
+      "Rule": "EnemyCooldownOverridden",
+      "Config": {
+        "Zap": 2,
+        "LightningBolt": 3,
+        "LeapHeavy": 2,
+        "EnemyFrostball": 2,
+        "Shockwave": 3,
+        "EnemyFireball": 2,
+        "EnemyFlashbang": 2,
+        "Petrify": 2,
+        "Net": 2,
+        "Grapple": 2,
+        "ElvenSummonerDeflect": 3,
+        "PlayerLeap": 2
+      }
+    },
+    {
+      "Rule": "AbilityAoeAdjusted",
+      "Config": {
+        "PoisonGas": 1,
+        "SongOfRecovery": 2,
+        "SongOfResilience": 2,
+        "Flashbang": 1,
+        "WarCry": 1,
+        "Whirlwind": 1,
+        "Deflect": 2,
+        "BlindingLight": 1,
+        "BlockAbilities": 1,
+        "LeapHeavy": 1,
+        "Leap": 1,
+        "Net": 0
+      }
+    },
+    {
+      "Rule": "AbilityDamageAllOverridden",
+      "Config": {
+        "ShatteringVoice": [
+          3,
+          6,
+          3,
+          6
+        ],
+        "NotesOfConfusion": [
+          2,
+          4,
+          2,
+          4
+        ],
+        "HunterArrow": [
+          3,
+          8,
+          3,
+          8
+        ],
+        "Electricity": [
+          3,
+          5,
+          1,
+          2
+        ],
+        "PVPBlink": [
+          9,
+          18,
+          9,
+          18
+        ],
+        "GrapplingPush": [
+          2,
+          4,
+          2,
+          4
+        ],
+        "Petrify": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "WeakeningShout": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "LeapHeavy": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "ImplosionExplosionRain": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "TornadoCharge": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "PVPMissileSwarm": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "PVPFireball": [
+          5,
+          10,
+          5,
+          10
+        ],
+        "DeathFlurry": [
+          5,
+          10,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "Rule": "PartyDamageOverridden",
+      "Config": false
+    },
+    {
+      "Rule": "PetsFocusHunterMark",
+      "Config": true
+    },
+    {
+      "Rule": "EnemyRespawnDisabled",
+      "Config": true
+    },
+    {
+      "Rule": "CardEnergyFromAttackMultiplied",
+      "Config": 0.75
+    },
+    {
+      "Rule": "CardEnergyFromRecyclingMultiplied",
+      "Config": 0.75
+    },
+    {
+      "Rule": "EnemyHealthScaled",
+      "Config": 1.05
+    },
+    {
+      "Rule": "EnemyAttackScaled",
+      "Config": 1.0
+    },
+    {
+      "Rule": "LevelSequenceOverridden",
+      "Config": [
+        "ElvenFloor17",
+        "SewersFloor08",
+        "SewersFloor11",
+        "ForestFloor02",
+        "ForestFloor01",
+        "ElvenFloor14"
+      ]
+    },
+    {
+      "Rule": "LevelPropertiesModified",
+      "Config": {
+        "BigGoldPileChance": 0,
+        "FloorOneHealingFountains": 1,
+        "FloorOnePotionStand": 0,
+        "FloorOneMerchant": 0,
+        "FloorOneLootChests": 4,
+        "FloorOneGoldMaxAmount": 400,
+        "FloorOneElvenSummoners": 0,
+        "FloorOneSellswords": 1,
+        "FloorOneVillagers": 1,
+        "FloorTwoHealingFountains": 1,
+        "FloorTwoPotionStand": 1,
+        "FloorTwoMerchant": 1,
+        "FloorTwoVillagers": 1,
+        "FloorTwoLootChests": 3,
+        "FloorTwoGoldMaxAmount": 600,
+        "FloorTwoElvenSummoners": 0,
+        "FloorThreeHealingFountains": 1,
+        "FloorThreePotionStand": 0,
+        "FloorThreeMerchant": 0,
+        "FloorThreeLootChests": 1,
+        "FloorThreeElvenSummoners": 0,
+        "PacingSpikeSegmentFloorThreeBudget": 12
+      }
+    }
+  ]
+}

@@ -12,6 +12,11 @@
         public override string Description => "Each floor's POI's and maximum gold are adjusted";
 
         private const int DefaultDreadLevel = 1;
+
+        // The game's own values this rule changed, per level data object, put back when the ruleset ends.
+        private static readonly Dictionary<DreadLevelsData, Dictionary<string, int>> _originalValues =
+            new Dictionary<DreadLevelsData, Dictionary<string, int>>();
+
         private readonly Dictionary<string, int> _levelProperties;
         private readonly Dictionary<string, int> _ratKing = new Dictionary<string, int>
         {
@@ -231,6 +236,19 @@
 
         protected override void OnDeactivate(Context context)
         {
+            // Put back every value this rule changed. The game keeps one shared copy of this data for the whole
+            // session (rebuilding the collection below wraps the same objects), so without this the last game's
+            // counts carried into the next adventure and into unmodded games.
+            foreach (var entry in _originalValues)
+            {
+                foreach (var original in entry.Value)
+                {
+                    AccessTools.FieldRefAccess<DreadLevelsData, int>(entry.Key, original.Key) = original.Value;
+                }
+            }
+
+            _originalValues.Clear();
+
             Traverse.Create(context.GameContext.playerDataController)
                 .Field<Dictionary<GameConfigType, PlayerDataController.MergedDreadData[]>>("mergedDreadDataCollection")
                 .Value = null;
@@ -245,119 +263,94 @@
                 .Field<Dictionary<GameConfigType, PlayerDataController.MergedDreadData[]>>("mergedDreadDataCollection")
                 .Value;
 
-            foreach (var mergedDreadData in mergedDreadDataCollection.Values)
+            // The game reads these values for the adventure being played only (MotherbrainGlobalVars.CurrentConfig,
+            // set once per game, also when the floors' maps come from other adventures), so only that adventure's
+            // entry is changed.
+            if (!mergedDreadDataCollection.TryGetValue(MotherbrainGlobalVars.CurrentConfig, out var mergedDreadData))
             {
-                for (var i = 0; i < mergedDreadData.Length; i++)
+                HouseRulesEssentialsBase.LogWarning($"No level properties found for {MotherbrainGlobalVars.CurrentConfig}; floors keep their own.");
+                return;
+            }
+
+            var properties = SelectProperties();
+            for (var i = 0; i < mergedDreadData.Length; i++)
+            {
+                if (mergedDreadData[i].dto.DreadLevel == DefaultDreadLevel)
                 {
-                    if (mergedDreadData[i].dto.DreadLevel == DefaultDreadLevel)
-                    {
-                        ModifyDreadMode(ref mergedDreadData[i].dto);
-                    }
+                    ApplyProperties(mergedDreadData[i].dto, properties);
                 }
             }
         }
 
-        private void ModifyDreadMode(ref DreadLevelsData dreadLevel)
+        private static void ApplyProperties(DreadLevelsData dreadLevel, Dictionary<string, int> properties)
+        {
+            if (!_originalValues.TryGetValue(dreadLevel, out var saved))
+            {
+                saved = new Dictionary<string, int>();
+                _originalValues[dreadLevel] = saved;
+            }
+
+            foreach (var property in properties)
+            {
+                ref var field = ref AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, property.Key);
+
+                // Record the game's own value the first time only, so a second game before a restore never
+                // records a changed value as the original.
+                if (!saved.ContainsKey(property.Key))
+                {
+                    saved[property.Key] = field;
+                }
+
+                field = property.Value;
+            }
+        }
+
+        /// <summary>
+        /// Picks the values for the adventure being played. Revolutions rulesets use their own tuned tables for the
+        /// Rat King (Sewers) and Elven King (Town) adventures, by difficulty, and the ruleset's settings elsewhere.
+        /// </summary>
+        private Dictionary<string, int> SelectProperties()
         {
             var ruleSet = HR.SelectedRuleset.Name;
+            var config = MotherbrainGlobalVars.CurrentConfig;
             if (ruleSet.Contains("Revolutions"))
             {
-                if (MotherbrainGlobalVars.CurrentConfig == GameConfigType.Sewers)
+                if (config == GameConfigType.Sewers)
                 {
                     if (ruleSet.Contains("(EASY"))
                     {
-                        foreach (var modification in _ratKingEasy)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
-                    }
-                    else if (ruleSet.Contains("(HARD") || ruleSet.Contains("PROGRESSIVE"))
-                    {
-                        foreach (var modification in _ratKingHard)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
-                    }
-                    else if (ruleSet.Contains("(LEGENDARY"))
-                    {
-                        foreach (var modification in _ratKingLegendary)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
-                    }
-                    else
-                    {
-                        foreach (var modification in _ratKing)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
+                        return _ratKingEasy;
                     }
 
-                    return;
+                    if (ruleSet.Contains("(HARD") || ruleSet.Contains("PROGRESSIVE"))
+                    {
+                        return _ratKingHard;
+                    }
+
+                    return ruleSet.Contains("(LEGENDARY") ? _ratKingLegendary : _ratKing;
                 }
-                else if (MotherbrainGlobalVars.CurrentConfig == GameConfigType.Town)
+
+                if (config == GameConfigType.Town)
                 {
                     if (ruleSet.Contains("(EASY"))
                     {
-                        foreach (var modification in _elvenKingEasy)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
-                    }
-                    else if (ruleSet.Contains("(HARD") || ruleSet.Contains("PROGRESSIVE"))
-                    {
-                        foreach (var modification in _elvenKingHard)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
-                    }
-                    else if (ruleSet.Contains("(LEGENDARY"))
-                    {
-                        foreach (var modification in _elvenKingLegendary)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
-                    }
-                    else
-                    {
-                        foreach (var modification in _elvenKing)
-                        {
-                            AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                               modification.Value;
-                        }
+                        return _elvenKingEasy;
                     }
 
-                    return;
+                    if (ruleSet.Contains("(HARD") || ruleSet.Contains("PROGRESSIVE"))
+                    {
+                        return _elvenKingHard;
+                    }
+
+                    return ruleSet.Contains("(LEGENDARY") ? _elvenKingLegendary : _elvenKing;
                 }
             }
-            else if (ruleSet.Equals("Darkest Dankest Demeo"))
+            else if (ruleSet.Equals("Darkest Dankest Demeo") && config == GameConfigType.Desert)
             {
-                if (MotherbrainGlobalVars.CurrentConfig == GameConfigType.Desert)
-                {
-                    foreach (var modification in _serpentLord)
-                    {
-                        AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                           modification.Value;
-                    }
-
-                    return;
-                }
+                return _serpentLord;
             }
 
-            foreach (var modification in _levelProperties)
-            {
-                // int value1 = AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key);
-                // HouseRulesEssentialsBase.LogDebug($"{modification.Key} = {value1}");
-                AccessTools.FieldRefAccess<DreadLevelsData, int>(dreadLevel, modification.Key) =
-                    modification.Value;
-            }
+            return _levelProperties;
         }
     }
 }

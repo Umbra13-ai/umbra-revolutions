@@ -1,16 +1,12 @@
 {
   "Name": "(Custom) Darkest Dankest Demeo",
+  "Displayname": "(Custom) <b><color=#000000>Darkest <color=#002200>Dankest <color=#000022>Demeo</color></b>",
   "Description": "Can you defeat the darkness in this filthy dungeon?",
-  "Longdesc": "\n<color=#770077>* * </color><color=#FF0000>A DARK GLOOMY MUSTINESS ENGULFS THE DUNGEON!</color> <color=#770077>* *</color>\n<u><b>RECOMMENDED:</u></b> Don't play multiple of the same class\n\n<color=#003300>Gain Torch buffs by defeating enemies\nLye will destroy all enemies except Keyholders and Bosses\nCritical hits will heal you for one (if hurt)</color>\n\n<color=#FFFFFF><b><u>Other ways to gain Torch:</u></b></color>\n<color=#090900>Assassin - Ballista kills\nBarbarian - Leviathan kills\nBard - Tornado kills\nGuardian - Behemoth kills\nHunter - Verochka kills\nSorcerer - Summoned Elemental kills\nWarlock - Cana kills\nWhoever hires him - Arly Owl kills</color>",
+  "Longdesc": "\n<color=#770077>* * </color><color=#FF0000>A DARK GLOOMY MUSTINESS ENGULFS THE DUNGEON!</color> <color=#770077>* *</color>\n<u><b>RECOMMENDED:</u></b> Don't play multiple of the same class\n\n<color=#003300>Gain TorchLight buffs by defeating enemies\nLye will destroy all enemies except Keyholders and Bosses\nCritical hits will heal you for one (if hurt)</color>\n\n<color=#FFFFFF><b><u>Other ways to gain TorchLight:</u></b></color>\n<color=#090900>Assassin - Ballista kills\nBarbarian - Leviathan kills\nBard - Tornado kills\nGuardian - Behemoth kills\nHunter - Verochka kills\nSorcerer - Summoned Elemental kills\nWarlock - Cana kills\nWhoever hires him - Arly Owl kills</color>",
   "Rules": [
     {
       "Rule": "PieceConfigAdjusted",
       "Config": [
-        {
-          "Piece": "Torch",
-          "Property": "StartHealth",
-          "Value": 4.0
-        },
         {
           "Piece": "GoblinChieftan",
           "Property": "WaterTrailChance",
@@ -275,6 +271,66 @@
           "Piece": "Mimic",
           "Property": "PowerIndex",
           "Value": 3.0
+        },
+        {
+          "Piece": "HeroBarbarian",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroBard",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroGuardian",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroHunter",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroRogue",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroSorcerer",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "HeroWarlock",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "GuidingLight",
+          "Property": "VisionRange",
+          "Value": 4.0
+        },
+        {
+          "Piece": "EyeOfAvalon",
+          "Property": "VisionRange",
+          "Value": 4.0
+        },
+        {
+          "Piece": "Verochka",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "WarlockMinion",
+          "Property": "VisionRange",
+          "Value": 1.0
+        },
+        {
+          "Piece": "SellswordArbalestierActive",
+          "Property": "VisionRange",
+          "Value": 1.0
         }
       ]
     },
@@ -492,7 +548,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
@@ -518,15 +574,15 @@
         ],
         "HeroBard": [
           {
-            "Card": "CourageShanty",
+            "Card": "StrengthenCourage",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 0
           },
           {
@@ -538,25 +594,25 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "PiercingVoice",
+            "Card": "NotesOfConfusion",
             "ReplenishFrequency": 0
           }
         ],
         "HeroGuardian": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "WhirlwindAttack",
+            "Card": "Whirlwind",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "PiercingThrow",
+            "Card": "PiercingSpear",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "TheBehemoth",
+            "Card": "BeaconOfSmite",
             "ReplenishFrequency": 0
           },
           {
@@ -570,19 +626,19 @@
         ],
         "HeroHunter": [
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HailOfArrows",
+            "Card": "Exterminate",
             "ReplenishFrequency": 0
           },
           {
@@ -594,17 +650,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Lure",
+            "Card": "MonsterBait",
             "ReplenishFrequency": 0
           }
         ],
         "HeroRogue": [
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
@@ -612,7 +668,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "RepeatingBallista",
+            "Card": "SwordOfAvalon",
             "ReplenishFrequency": 0
           },
           {
@@ -620,7 +676,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "FlashBomb",
+            "Card": "Flashbang",
             "ReplenishFrequency": 0
           }
         ],
@@ -630,7 +686,7 @@
             "ReplenishFrequency": 1
           },
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
@@ -642,7 +698,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Vortex",
+            "Card": "Implosion",
             "ReplenishFrequency": 0
           },
           {
@@ -656,7 +712,7 @@
             "ReplenishFrequency": 1
           },
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
@@ -686,13 +742,13 @@
       "Rule": "CardChestAdditionOverridden",
       "Config": {
         "HeroBarbarian": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Strength",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
+          "GodsFury",
           "GrapplingTotem",
           "PlayerLeap",
           "MarkOfVerga",
@@ -710,134 +766,134 @@
           "GrapplingSmash"
         ],
         "HeroGuardian": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Strength",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
-          "HealingWard",
-          "WhirlwindAttack",
+          "GodsFury",
+          "BeaconOfHealing",
+          "Whirlwind",
           "WarCry",
-          "PiercingThrow",
+          "PiercingSpear",
           "Charge",
-          "HealingWard",
-          "WhirlwindAttack",
+          "BeaconOfHealing",
+          "Whirlwind",
           "WarCry",
-          "TheBehemoth",
-          "PiercingThrow",
+          "BeaconOfSmite",
+          "PiercingSpear",
           "Charge",
-          "WhirlwindAttack",
+          "Whirlwind",
           "WarCry",
-          "TheBehemoth",
-          "PiercingThrow"
+          "BeaconOfSmite",
+          "PiercingSpear"
         ],
         "HeroBard": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Strength",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
+          "GodsFury",
           "SongOfRecovery",
           "SongOfResilience",
           "BlockAbilities",
-          "PiercingVoice",
+          "NotesOfConfusion",
           "ShatteringVoice",
           "SongOfRecovery",
-          "ScrollOfCharm",
+          "Confuse",
           "SongOfResilience",
           "ShatteringVoice",
-          "HurricaneAnthem",
-          "ScrollOfCharm",
+          "Tornado",
+          "Confuse",
           "SongOfRecovery",
           "SongOfResilience",
           "ShatteringVoice",
-          "HurricaneAnthem"
+          "Tornado"
         ],
         "HeroHunter": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Strength",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
-          "ScrollOfCharm",
+          "GodsFury",
+          "Confuse",
           "CallCompanion",
           "PoisonedTip",
-          "HuntersMark",
-          "Lure",
-          "ScrollOfCharm",
-          "HailOfArrows",
+          "MarkOfAvalon",
+          "MonsterBait",
+          "Confuse",
+          "Exterminate",
           "CallCompanion",
           "PoisonedTip",
-          "HuntersMark",
-          "HailOfArrows",
+          "MarkOfAvalon",
+          "Exterminate",
           "CallCompanion",
-          "Lure"
+          "MonsterBait"
         ],
         "HeroRogue": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Strength",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
+          "GodsFury",
           "Blink",
-          "PoisonBomb",
+          "PoisonGasGrenade",
           "CoinFlip",
           "CursedDagger",
-          "BoobyTrap",
-          "FlashBomb",
-          "RepeatingBallista",
+          "ProximityMine",
+          "Flashbang",
+          "SwordOfAvalon",
           "Blink",
-          "PoisonBomb",
+          "PoisonGasGrenade",
           "CursedDagger",
-          "FlashBomb",
+          "Flashbang",
           "Blink",
-          "PoisonBomb",
+          "PoisonGasGrenade",
           "CursedDagger",
-          "BoobyTrap",
-          "FlashBomb",
-          "RepeatingBallista"
+          "ProximityMine",
+          "Flashbang",
+          "SwordOfAvalon"
         ],
         "HeroSorcerer": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
+          "GodsFury",
           "MagicPotion",
           "Banish",
           "Fireball",
           "Freeze",
-          "Vortex",
+          "Implosion",
           "SummonElemental",
           "Banish",
           "Fireball",
           "Freeze",
           "MagicShield",
-          "MagicBarrier",
-          "Vortex",
+          "MagicWall",
+          "Implosion",
           "Banish",
           "Fireball",
           "Freeze",
-          "MagicBarrier",
-          "Vortex",
+          "MagicWall",
+          "Implosion",
           "SummonElemental"
         ],
         "HeroWarlock": [
-          "DetectEnemies",
-          "HealingPotion",
-          "Teleportation",
-          "SwiftnessPotion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Speed",
           "ExtraActionPotion",
-          "HeavensFury",
+          "GodsFury",
           "MagicPotion",
           "Deflect",
           "GuidingLight",
@@ -866,13 +922,13 @@
         "HeroBarbarian": [
           "Bone",
           "WebBomb",
-          "BottleOfLye",
-          "OneMoreThing",
+          "SodiumHydroxide",
+          "FreeAP",
           "GrapplingTotem",
-          "PanicPowder",
-          "BottleOfLye",
-          "IceImmunePotion",
-          "FireImmunePotion",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
           "ScrollTsunami",
           "Regroup",
           "WaterBottle",
@@ -883,60 +939,60 @@
         "HeroGuardian": [
           "Bone",
           "WebBomb",
-          "BottleOfLye",
-          "OneMoreThing",
-          "TheBehemoth",
-          "PanicPowder",
-          "BottleOfLye",
-          "IceImmunePotion",
+          "SodiumHydroxide",
+          "FreeAP",
+          "BeaconOfSmite",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
           "ScrollTsunami",
           "Regroup",
           "WaterBottle",
           "LuckPotion",
           "ScrollElectricity",
-          "WhirlwindAttack"
+          "Whirlwind"
         ],
         "HeroBard": [
           "Bone",
           "WebBomb",
-          "BottleOfLye",
-          "HurricaneAnthem",
-          "OneMoreThing",
-          "BottleOfLye",
-          "IceImmunePotion",
-          "FireImmunePotion",
+          "SodiumHydroxide",
+          "Tornado",
+          "FreeAP",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
           "ScrollTsunami",
           "Regroup",
           "WaterBottle",
           "LuckPotion",
           "ScrollElectricity",
-          "ScrollOfCharm"
+          "Confuse"
         ],
         "HeroHunter": [
           "WebBomb",
-          "BottleOfLye",
-          "OneMoreThing",
+          "SodiumHydroxide",
+          "FreeAP",
           "CallCompanion",
-          "PanicPowder",
-          "BottleOfLye",
-          "FireImmunePotion",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfFireImmunity",
           "ScrollTsunami",
           "Regroup",
           "WaterBottle",
           "LuckPotion",
           "ScrollElectricity",
-          "HuntersMark"
+          "MarkOfAvalon"
         ],
         "HeroRogue": [
           "Bone",
           "WebBomb",
-          "BottleOfLye",
-          "RepeatingBallista",
-          "OneMoreThing",
-          "PanicPowder",
-          "BottleOfLye",
-          "IceImmunePotion",
-          "FireImmunePotion",
+          "SodiumHydroxide",
+          "SwordOfAvalon",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
           "ScrollTsunami",
           "Regroup",
           "WaterBottle",
@@ -947,13 +1003,13 @@
         "HeroSorcerer": [
           "Bone",
           "WebBomb",
-          "BottleOfLye",
+          "SodiumHydroxide",
           "SummonElemental",
-          "OneMoreThing",
-          "PanicPowder",
-          "BottleOfLye",
-          "IceImmunePotion",
-          "FireImmunePotion",
+          "FreeAP",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
           "ScrollTsunami",
           "Regroup",
           "LuckPotion",
@@ -963,13 +1019,13 @@
         "HeroWarlock": [
           "Bone",
           "WebBomb",
-          "BottleOfLye",
-          "OneMoreThing",
+          "SodiumHydroxide",
+          "FreeAP",
           "MinionCharge",
-          "PanicPowder",
-          "BottleOfLye",
-          "IceImmunePotion",
-          "FireImmunePotion",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
           "ScrollTsunami",
           "Regroup",
           "WaterBottle",
@@ -986,77 +1042,77 @@
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "VigorPotion"
         ],
         "HeroBard": [
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "VigorPotion"
         ],
         "HeroGuardian": [
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "VigorPotion"
         ],
         "HeroHunter": [
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "VigorPotion"
         ],
         "HeroRogue": [
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "VigorPotion"
         ],
         "HeroSorcerer": [
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
           "MagicPotion",
-          "SwiftnessPotion",
+          "Speed",
           "VigorPotion"
         ],
         "HeroWarlock": [
           "Rejuvenation",
           "DamageResistPotion",
           "InvisibilityPotion",
-          "AdamantPotion",
+          "DamageResistPotion",
           "LuckPotion",
           "ExtraActionPotion",
           "MagicPotion",
-          "SwiftnessPotion",
+          "Speed",
           "VigorPotion"
         ]
       }
@@ -1096,7 +1152,7 @@
           "EnemyFrostball"
         ],
         "ElvenQueen": [
-          "SummonBossMinions",
+          "SpawnBossMinions",
           "LightningBolt",
           "Shockwave",
           "EnemyFrostball"
@@ -1185,11 +1241,6 @@
           "Patrol",
           "Swarm",
           "AttackPlayer"
-        ],
-        "SandScorpion": [
-          "Patrol",
-          "FollowPlayerMeleeAttacker",
-          "AttackAndRetreat"
         ],
         "JeweledScarab": [
           "Patrol",
@@ -1555,7 +1606,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "TorchPlayer",
@@ -1570,7 +1622,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Netted",
@@ -1585,7 +1638,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         }
       ]
     },
@@ -1596,8 +1650,7 @@
         "Acid": 9,
         "Web": 3,
         "Water": 4,
-        "Corruption": 5,
-        "Target": 0
+        "Corruption": 5
       }
     },
     {
@@ -1613,7 +1666,7 @@
     {
       "Rule": "AbilityTargetEffects",
       "Config": {
-        "SigataurianJavelin": [
+        "Javelin": [
           "Weaken1Turn"
         ]
       }
@@ -1644,18 +1697,25 @@
     {
       "Rule": "Darkness",
       "Config": {
-        "HeroGuardian": 1,
-        "HeroHunter": 1,
-        "HeroBard": 1,
-        "HeroBarbarian": 1,
-        "HeroRogue": 1,
-        "HeroWarlock": 1,
-        "HeroSorcerer": 1,
-        "GuidingLight": 4,
-        "EyeOfAvalon": 4,
-        "Verochka": 1,
-        "WarlockMinion": 1,
-        "SellswordArbalestierActive": 1
+        "HeroGuardian": "TorchPlayer",
+        "HeroHunter": "TorchPlayer",
+        "HeroBard": "TorchPlayer",
+        "HeroBarbarian": "TorchPlayer",
+        "HeroRogue": "TorchPlayer",
+        "HeroWarlock": "TorchPlayer",
+        "HeroSorcerer": "TorchPlayer"
+      }
+    },
+    {
+      "Rule": "FreeBuffOnKill",
+      "Config": {
+        "HeroGuardian": "Antidote",
+        "HeroHunter": "Antidote",
+        "HeroBard": "Antidote",
+        "HeroBarbarian": "Antidote",
+        "HeroRogue": "Antidote",
+        "HeroWarlock": "Antidote",
+        "HeroSorcerer": "Antidote"
       }
     },
     {

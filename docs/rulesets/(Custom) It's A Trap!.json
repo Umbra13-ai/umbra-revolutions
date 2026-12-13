@@ -1,115 +1,116 @@
 {
   "Name": "(Custom) It's A Trap!",
+  "Displayname": "(Custom) It's A Trap!",
   "Description": "Everything you need to build devious traps for your enemies, but try not to kill your friends.",
   "Longdesc": "",
   "Rules": [
     {
       "Rule": "AbilityActionCostAdjusted",
       "Config": {
-        "BoobyTrap": false
+        "ProximityMine": false
       }
     },
     {
       "Rule": "CardAdditionOverridden",
       "Config": {
         "HeroBarbarian": [
-          "PoisonBomb",
-          "HealingPotion",
+          "PoisonGasGrenade",
+          "Heal",
           "OilLamp",
           "GasLamp",
           "IceLamp",
-          "Vortex",
-          "Torch",
+          "Implosion",
+          "TorchLight",
           "Bone",
-          "DetectEnemies",
+          "EyeOfAvalon",
           "WebBomb",
           "VortexLamp",
-          "Teleportation"
+          "Teleport"
         ],
         "HeroBard": [
-          "PoisonBomb",
-          "MagicBarrier",
+          "PoisonGasGrenade",
+          "MagicWall",
           "OilLamp",
           "GasLamp",
           "IceLamp",
-          "TheBehemoth",
-          "RepeatingBallista",
-          "TheBehemoth",
+          "BeaconOfSmite",
+          "SwordOfAvalon",
+          "BeaconOfSmite",
           "VortexLamp",
-          "HealingPotion",
-          "Torch",
-          "Sneak",
+          "Heal",
+          "TorchLight",
+          "Stealth",
           "Bone",
-          "DetectEnemies"
+          "EyeOfAvalon"
         ],
         "HeroGuardian": [
-          "PoisonBomb",
-          "MagicBarrier",
+          "PoisonGasGrenade",
+          "MagicWall",
           "Bone",
-          "HealingPotion",
+          "Heal",
           "OilLamp",
           "GasLamp",
           "IceLamp",
           "VortexLamp",
           "RevealPath",
-          "Torch",
-          "Sneak",
-          "DetectEnemies"
+          "TorchLight",
+          "Stealth",
+          "EyeOfAvalon"
         ],
         "HeroHunter": [
-          "PoisonBomb",
-          "MagicBarrier",
-          "HealingPotion",
+          "PoisonGasGrenade",
+          "MagicWall",
+          "Heal",
           "PoisonedTip",
           "OilLamp",
           "GasLamp",
           "IceLamp",
-          "Torch",
-          "Sneak",
-          "DetectEnemies"
+          "TorchLight",
+          "Stealth",
+          "EyeOfAvalon"
         ],
         "HeroRogue": [
-          "PoisonBomb",
-          "HealingPotion",
+          "PoisonGasGrenade",
+          "Heal",
           "OilLamp",
           "GasLamp",
           "IceLamp",
-          "Vortex",
-          "Torch",
+          "Implosion",
+          "TorchLight",
           "Bone",
-          "DetectEnemies",
+          "EyeOfAvalon",
           "WebBomb",
           "VortexLamp",
-          "Teleportation"
+          "Teleport"
         ],
         "HeroSorcerer": [
-          "HealingPotion",
+          "Heal",
           "OilLamp",
           "GasLamp",
           "IceLamp",
-          "Vortex",
-          "Torch",
-          "Sneak",
-          "DetectEnemies",
+          "Implosion",
+          "TorchLight",
+          "Stealth",
+          "EyeOfAvalon",
           "Banish",
-          "Lure",
+          "MonsterBait",
           "WebBomb",
-          "Teleportation",
+          "Teleport",
           "Regroup"
         ],
         "HeroWarlock": [
-          "HealingPotion",
+          "Heal",
           "OilLamp",
           "GasLamp",
           "IceLamp",
-          "Vortex",
-          "Torch",
+          "Implosion",
+          "TorchLight",
           "MissileSwarm",
-          "DetectEnemies",
+          "EyeOfAvalon",
           "Banish",
-          "Lure",
+          "MonsterBait",
           "MinionCharge",
-          "Teleportation",
+          "Teleport",
           "Regroup",
           "TeleportLamp"
         ]
@@ -118,13 +119,49 @@
     {
       "Rule": "AbilityAoeAdjusted",
       "Config": {
-        "MagicPotion": 1,
-        "StrengthPotion": 1,
-        "SwiftnessPotion": 1,
+        "Strength": 1,
+        "Speed": 1,
         "DamageResistPotion": 1,
         "VigorPotion": 1,
         "ExtraActionPotion": 1,
-        "HealingPotion": 1
+        "Heal": 1
+      }
+    },
+    {
+      "Rule": "LampTypesOverridden",
+      "Config": {
+        "1": [
+          "GasLamp",
+          "OilLamp",
+          "VortexLamp",
+          "WaterLamp",
+          "OilLamp",
+          "VortexLamp",
+          "OilLamp",
+          "WaterLamp",
+          "GasLamp"
+        ],
+        "2": [
+          "GasLamp",
+          "GasLamp",
+          "GasLamp",
+          "GasLamp",
+          "WaterLamp",
+          "GasLamp",
+          "GasLamp",
+          "OilLamp",
+          "OilLamp",
+          "OilLamp"
+        ],
+        "3": [
+          "OilLamp",
+          "IceLamp",
+          "VortexLamp",
+          "OilLamp",
+          "WaterLamp",
+          "VortexLamp",
+          "IceLamp"
+        ]
       }
     },
     {
@@ -133,15 +170,12 @@
         "FloorOneHealingFountains": 1,
         "FloorOneLootChests": 9,
         "FloorOnePotionStand": 2,
-        "FloorOneElvenSummoners": 0,
         "FloorTwoHealingFountains": 1,
         "FloorTwoLootChests": 11,
         "FloorTwoPotionStand": 3,
-        "FloorTwoElvenSummoners": 0,
         "FloorThreeHealingFountains": 1,
         "FloorThreeLootChests": 8,
         "FloorThreePotionStand": 2,
-        "FloorThreeElvenSummoners": 0,
         "FloorOneEndZoneSpikeMaxBudget": 12,
         "PacingSpikeSegmentFloorOneBudget": 12
       }
@@ -196,7 +230,7 @@
       "Config": {
         "HeroBarbarian": [
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
@@ -220,21 +254,21 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
         "HeroBard": [
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "CourageShanty",
+            "Card": "StrengthenCourage",
             "ReplenishFrequency": 1
           },
           {
@@ -250,17 +284,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
         "HeroGuardian": [
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
@@ -280,17 +314,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
         "HeroHunter": [
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           },
           {
@@ -306,17 +340,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
         "HeroRogue": [
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 1
           },
           {
@@ -332,13 +366,13 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
         "HeroSorcerer": [
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
@@ -358,13 +392,13 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
         "HeroWarlock": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
@@ -372,7 +406,7 @@
             "ReplenishFrequency": 1
           },
           {
-            "Card": "BoobyTrap",
+            "Card": "ProximityMine",
             "ReplenishFrequency": 1
           },
           {
@@ -392,7 +426,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectEnemies",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ]
@@ -414,7 +448,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Courageous",
@@ -429,7 +464,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Fearless",
@@ -444,7 +480,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Heroic",
@@ -459,7 +496,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         }
       ]
     },
@@ -469,8 +507,7 @@
         "Gas": 10,
         "Acid": 1,
         "Web": 10,
-        "Water": 10,
-        "Target": 0
+        "Water": 10
       }
     },
     {

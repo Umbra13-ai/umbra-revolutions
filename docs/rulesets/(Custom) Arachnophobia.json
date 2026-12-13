@@ -1,5 +1,6 @@
 {
   "Name": "(Custom) Arachnophobia",
+  "Displayname": "(Custom) Arachnophobia",
   "Description": "Money Spiders everywhere. On my face and in my hair.",
   "Longdesc": "",
   "Rules": [
@@ -107,7 +108,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           },
           {
@@ -115,7 +116,7 @@
             "ReplenishFrequency": 1
           },
           {
-            "Card": "SplittingArrow",
+            "Card": "Exterminate",
             "ReplenishFrequency": 0
           },
           {
@@ -167,7 +168,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectStealthedUnits",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ],
@@ -197,7 +198,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "DetectStealthedUnits",
+            "Card": "EyeOfAvalon",
             "ReplenishFrequency": 0
           }
         ]
@@ -213,9 +214,9 @@
         "VigorPotion": 1,
         "DamageResistPotion": 1,
         "ExtraActionPotion": 1,
-        "ExtraActionPotion": 1,
+        "FreeAP": 1,
         "Antidote": 1,
-        "DamageResistPotion": 1,
+        "Invulnerability": 1,
         "Heal": 1
       }
     },
@@ -230,16 +231,6 @@
     {
       "Rule": "PieceConfigAdjusted",
       "Config": [
-        {
-          "Piece": "Sigataur",
-          "Property": "PowerIndex",
-          "Value": 6.0
-        },
-        {
-          "Piece": "GiantSpider",
-          "Property": "PowerIndex",
-          "Value": 6.0
-        },
         {
           "Piece": "HeroBarbarian",
           "Property": "StartHealth",
@@ -374,15 +365,12 @@
         "FloorOneHealingFountains": 2,
         "FloorOneLootChests": 18,
         "FloorOnePotionStand": 2,
-        "FloorOneElvenSummoners": 0,
         "FloorTwoHealingFountains": 3,
         "FloorTwoLootChests": 8,
         "FloorTwoPotionStand": 1,
-        "FloorTwoElvenSummoners": 0,
         "FloorTwoGoldMaxAmount": 1500,
         "FloorThreeHealingFountains": 1,
-        "FloorThreeLootChests": 0,
-        "FloorThreeElvenSummoners": 0
+        "FloorThreeLootChests": 0
       }
     },
     {
@@ -515,7 +503,7 @@
     {
       "Rule": "CardClassRestrictionOverridden",
       "Config": {
-        "RatWhisperer": "SporeFungus"
+        "NaturesCall": "SporeFungus"
       }
     },
     {
@@ -546,7 +534,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Courageous",
@@ -561,7 +550,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Heroic",
@@ -576,7 +566,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Fearless",
@@ -591,7 +582,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Invulnerable1",
@@ -606,7 +598,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Recovery",
@@ -621,7 +614,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         }
       ]
     }

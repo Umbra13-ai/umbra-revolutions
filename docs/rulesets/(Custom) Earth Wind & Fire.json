@@ -1,16 +1,9 @@
 {
   "Name": "(Custom) Earth Wind & Fire",
+  "Displayname": "(Custom) Earth Wind & Fire",
   "Description": "Not the band. Let's get Elemental",
   "Longdesc": "",
   "Rules": [
-    {
-      "Rule": "LevelPropertiesModified",
-      "Config": {
-        "FloorOneElvenSummoners": 0,
-        "FloorTwoElvenSummoners": 0,
-        "FloorThreeElvenSummoners": 0
-      }
-    },
     {
       "Rule": "AbilityDamageOverridden",
       "Config": {
@@ -25,11 +18,11 @@
       "Config": {
         "HeroBarbarian": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -45,17 +38,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ],
         "HeroGuardian": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -71,17 +64,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ],
         "HeroHunter": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -97,17 +90,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ],
         "HeroRogue": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -123,17 +116,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ],
         "HeroSorcerer": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -149,17 +142,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ],
         "HeroBard": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -175,17 +168,17 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ],
         "HeroWarlock": [
           {
-            "Card": "HealingPotion",
+            "Card": "Heal",
             "ReplenishFrequency": 0
           },
           {
-            "Card": "HurricaneAnthem",
+            "Card": "Tornado",
             "ReplenishFrequency": 1
           },
           {
@@ -201,7 +194,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Sneak",
+            "Card": "Stealth",
             "ReplenishFrequency": 0
           }
         ]
@@ -213,160 +206,155 @@
         "HeroBarbarian": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ],
         "HeroGuardian": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ],
         "HeroHunter": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ],
         "HeroRogue": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ],
         "HeroSorcerer": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ],
         "HeroBard": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ],
         "HeroWarlock": [
           "Bone",
           "Fireball",
-          "Teleportation",
+          "Teleport",
           "RevealPath",
           "Freeze",
-          "StrengthPotion",
-          "SwiftnessPotion",
+          "Strength",
+          "Speed",
           "DamageResistPotion",
           "VigorPotion",
           "ExtraActionPotion",
           "CallCompanion",
-          "WhirlwindAttack",
+          "Whirlwind",
           "LetItRain",
           "WaterDive",
-          "HeavensFury",
-          "AdamantPotion",
-          "HealingPotion",
-          "WoodenBone",
-          "Torch"
+          "GodsFury",
+          "DamageResistPotion",
+          "Heal",
+          "WoodBone",
+          "TorchLight"
         ]
       }
     },
     {
       "Rule": "PieceConfigAdjusted",
       "Config": [
-        {
-          "Piece": "Sigataur",
-          "Property": "PowerIndex",
-          "Value": 6.0
-        },
         {
           "Piece": "HeroGuardian",
           "Property": "StartArmor",
@@ -409,13 +397,13 @@
       "Rule": "AbilityBackstabAdjusted",
       "Config": {
         "Zap": true,
-        "Arrow": true,
-        "PiercingThrow": true,
+        "HunterArrow": true,
+        "PiercingSpear": true,
         "PoisonedTip": true,
         "Fireball": true,
         "Freeze": true,
         "Bone": true,
-        "WhirlwindAttack": true,
+        "Whirlwind": true,
         "Grapple": true,
         "GrapplingPush": true
       }
@@ -471,30 +459,30 @@
     {
       "Rule": "AbilityAoeAdjusted",
       "Config": {
-        "CourageShanty": 1,
+        "StrengthenCourage": 1,
         "ReplenishArmor": 1,
-        "StrengthPotion": 1,
-        "SwiftnessPotion": 1,
-        "Antitoxin": 1,
+        "Strength": 1,
+        "Speed": 1,
+        "Antidote": 1,
         "DamageResistPotion": 1,
         "VigorPotion": 1,
         "ExtraActionPotion": 1,
-        "AdamantPotion": 1,
-        "HealingPotion": 1,
-        "OneMoreThing": 1
+        "Invulnerability": 1,
+        "Heal": 1,
+        "FreeAP": 1
       }
     },
     {
       "Rule": "AbilityHealOverridden",
       "Config": {
-        "HealingPotion": 3
+        "Heal": 3
       }
     },
     {
       "Rule": "RegainAbilityIfMaxxedOutOverridden",
       "Config": {
-        "StrengthPotion": false,
-        "SwiftnessPotion": false,
+        "Strength": false,
+        "Speed": false,
         "DamageResistPotion": false,
         "VigorPotion": false
       }
@@ -503,8 +491,8 @@
       "Rule": "PieceUseWhenKilledOverridden",
       "Config": {
         "Spider": [
-          "HealingPotion",
-          "OneMoreThing"
+          "Heal",
+          "ExtraActionPotion"
         ],
         "IceElemental": [
           "LetItRain"
@@ -515,52 +503,52 @@
       "Rule": "PieceAbilityListOverridden",
       "Config": {
         "HeroBarbarian": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ],
         "HeroGuardian": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ],
         "HeroHunter": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ],
         "HeroSorcerer": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ],
         "HeroRogue": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ],
         "HeroBard": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ],
         "HeroWarlock": [
-          "OneMoreThing",
+          "ExtraActionPotion",
           "EarthShatter",
           "Fireball",
-          "HurricaneAnthem",
+          "Tornado",
           "AbsorbMySoul"
         ]
       }

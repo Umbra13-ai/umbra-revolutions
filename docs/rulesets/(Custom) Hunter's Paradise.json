@@ -1,5 +1,6 @@
 {
   "Name": "(Custom) Hunter's Paradise",
+  "Displayname": "(Custom) Hunter's Paradise",
   "Description": "Pets, pets, pets! And hunter's mark.",
   "Longdesc": "",
   "Rules": [
@@ -122,7 +123,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         }
       ]
     },
@@ -146,7 +148,7 @@
         "HeroBarbarian": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -155,7 +157,7 @@
         "HeroBard": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -164,7 +166,7 @@
         "HeroGuardian": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -173,7 +175,7 @@
         "HeroHunter": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -182,7 +184,7 @@
         "HeroRogue": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -191,7 +193,7 @@
         "HeroSorcerer": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -200,7 +202,7 @@
         "HeroWarlock": [
           "CallCompanion",
           "SummonElemental",
-          "RatWhisperer",
+          "NaturesCall",
           "NotesOfConfusion",
           "Bone",
           "Strength",
@@ -214,15 +216,12 @@
         "FloorOneHealingFountains": 6,
         "FloorOneLootChests": 5,
         "FloorOnePotionStand": 1,
-        "FloorOneElvenSummoners": 0,
         "FloorTwoHealingFountains": 6,
         "FloorTwoLootChests": 10,
         "FloorTwoPotionStand": 2,
-        "FloorTwoElvenSummoners": 0,
         "FloorThreeHealingFountains": 6,
         "FloorThreeLootChests": 11,
-        "FloorThreePotionStand": 1,
-        "FloorThreeElvenSummoners": 0
+        "FloorThreePotionStand": 1
       }
     }
   ]

@@ -55,6 +55,11 @@ namespace HouseRules.Core
                 original: AccessTools.Method(typeof(PlayingState), "OnMasterClientChanged"),
                 prefix: new HarmonyMethod(typeof(LifecycleDirector), nameof(PlayingGameState_OnMasterClientChanged_Prefix)));
 
+            // The host can also get the game back while the party is in the shop between floors.
+            harmony.Patch(
+                original: AccessTools.Method(typeof(ShoppingState), "OnMasterClientChanged"),
+                prefix: new HarmonyMethod(typeof(LifecycleDirector), nameof(PlayingGameState_OnMasterClientChanged_Prefix)));
+
             harmony.Patch(
                 original: AccessTools.Method(typeof(GameStateMachine), "GoToPlayingState"),
                 postfix: new HarmonyMethod(typeof(LifecycleDirector), nameof(GameStateMachine_GoToPlayingState_Postfix)));
@@ -184,14 +189,19 @@ namespace HouseRules.Core
                 _isCreatingGame = true;
             }
 
-            var levelSequence = Traverse.Create(_gameContext.gameStateMachine).Field<LevelSequence>("levelSequence").Value;
-            MotherbrainGlobalVars.CurrentConfig = levelSequence.gameConfig;
-
+            // A room the host has just created is always a new game, never a reconnect, even with the same
+            // room code as the last game (RoomCode proposes the same code every time). Clear anything an
+            // earlier game left behind before the ruleset activates, or the rules kept for a reconnect are
+            // skipped and the new game runs with half the ruleset. This runs before CurrentConfig changes,
+            // so the rules restore their settings into the adventure they came from.
             _roomCode = PhotonNetwork.CurrentRoom.Name;
-            if (_roomCode != _lastCode)
+            if (IsReconnect || _roomCode != _lastCode)
             {
                 DeactivateReconnect();
             }
+
+            var levelSequence = Traverse.Create(_gameContext.gameStateMachine).Field<LevelSequence>("levelSequence").Value;
+            MotherbrainGlobalVars.CurrentConfig = levelSequence.gameConfig;
 
             _lastCode = _roomCode;
             HouseRulesCoreBase.LogDebug($"New game in room {_roomCode} started");
@@ -285,6 +295,14 @@ namespace HouseRules.Core
 
             if (!GameStateMachine.IsMasterClient)
             {
+                return;
+            }
+
+            if (!IsRulesetActive)
+            {
+                // The game had already ended (EndGame deactivates the ruleset), so there is nothing to resume.
+                // Leaving to the menu after a game must not mark the next game as a reconnect.
+                HouseRulesCoreBase.LogDebug($"<- Left room {_roomCode} after the game ended; the next game starts fresh ->");
                 return;
             }
 

@@ -1,5 +1,6 @@
 {
   "Name": "(Custom) Beat The Clock!",
+  "Displayname": "(Custom) Beat The Clock!",
   "Description": "Ultra health. Ultra card recycling. Only 15 rounds to escape...",
   "Longdesc": "",
   "Rules": [
@@ -64,7 +65,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         }
       ]
     },

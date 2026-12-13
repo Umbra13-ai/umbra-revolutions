@@ -1,5 +1,6 @@
 {
   "Name": "(Custom) LuckyDip",
+  "Displayname": "(Custom) LuckyDip",
   "Description": "Life is like a box of chocolates + AOE changes, so stay close to your allies",
   "Longdesc": "",
   "Rules": [
@@ -91,7 +92,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           },
           {
@@ -194,7 +195,7 @@
         "DamageResistPotion": 1,
         "VigorPotion": 1,
         "ExtraActionPotion": 1,
-        "DamageResistPotion": 1,
+        "Invulnerability": 1,
         "Heal": 1
       }
     },
@@ -330,7 +331,7 @@
         "HeroSorcerer": [
           "CallCompanion",
           "MarkOfAvalon",
-          "RatWhisperer",
+          "NaturesCall",
           "RevealPath"
         ]
       }
@@ -385,15 +386,12 @@
         "FloorOneHealingFountains": 2,
         "FloorOneLootChests": 9,
         "FloorOnePotionStand": 2,
-        "FloorOneElvenSummoners": 0,
         "FloorTwoHealingFountains": 4,
         "FloorTwoLootChests": 11,
         "FloorTwoPotionStand": 3,
-        "FloorTwoElvenSummoners": 0,
         "FloorThreeHealingFountains": 4,
         "FloorThreeLootChests": 10,
-        "FloorThreePotionStand": 2,
-        "FloorThreeElvenSummoners": 0
+        "FloorThreePotionStand": 2
       }
     },
     {
@@ -416,7 +414,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Stealthed",
@@ -431,7 +430,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "HealingSong",
@@ -446,7 +446,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Courageous",
@@ -461,7 +462,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Heroic",
@@ -476,7 +478,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Fearless",
@@ -491,7 +494,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         },
         {
           "effectStateType": "Recovery",
@@ -506,7 +510,8 @@
           "counterAttackDirections": 0,
           "counterAttackDamage": 0,
           "applyAfterDissipate": "Diseased",
-          "useOnDissipate": 0
+          "useOnDissipate": 0,
+          "tier": 0
         }
       ]
     }

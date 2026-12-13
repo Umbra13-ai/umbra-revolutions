@@ -2,6 +2,15 @@
 
 ## November 2026 (Umbra's fork)
 
+**Fixes:**
+
+- Start cards: a card that is still loading at the start of a turn now waits a turn instead of breaking the turn.
+- Floors keep their own tile effects. The Darkness rule changed them in every game, even when it was not in the ruleset.
+- Potion stands: every hero, including guests, now gets a card from the ruleset's potion list, and chest cards are no longer swapped by mistake.
+- Level properties: the number of chests, stands, fountains and traders set for one adventure no longer carries into the next adventure or into games without the ruleset.
+- Energy Potion: the Hunter's hand limit no longer shrinks when the new card replaces a one-time Zap.
+- Summon lists are put back exactly when a game ends.
+
 **BepInEx only; plain file name.** MelonLoader support has been removed: it had been phased out and no longer works with the current game. With one loader left, the file-name suffix that told the two versions apart has gone too, so the plugin is now `HouseRules.Essentials.dll` rather than `HouseRules.Essentials.BIE.dll`.
 
 **Before installing, delete the old file.** Remove `HouseRules.Essentials.BIE.dll` (and any `HouseRules.Essentials.ML.dll`) from `BepInEx/plugins`. If it stays beside the new file, BepInEx loads the plugin twice. Settings in `BepInEx/config` keep their names and are not affected.

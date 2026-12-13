@@ -19,6 +19,7 @@
 
         private static bool _isActivated;
         private static bool _isRatSubstituted;
+        private static bool _poisonousRatConfigFailed;
         private static AbilityFactory? _abilityFactory;
         private static PieceConfigData? _poisonousRatConfig;
 
@@ -42,21 +43,29 @@
         {
             _isActivated = true;
             _isRatSubstituted = false;
+            _poisonousRatConfigFailed = false;
             _poisonousRatConfig = null;
             _abilityFactory = context.AbilityFactory;
         }
 
         protected override void OnPreGameCreated(Context context)
         {
-            _originals = ReplaceAbilities(context, _adjustments);
+            ReplaceAbilities(context, _adjustments, _originals);
         }
 
         protected override void OnDeactivate(Context context)
         {
             _isActivated = false;
             _isRatSubstituted = false;
+            _poisonousRatConfigFailed = false;
+
+            // The copy is not destroyed: pieces made from it may still be on the board (a host reconnect
+            // deactivates the rule mid-game). It is one small config per game.
             _poisonousRatConfig = null;
-            ReplaceAbilities(context, _originals);
+
+            var toRestore = _originals;
+            _originals = new Dictionary<AbilityKey, List<BoardPieceId>>();
+            RestoreAbilities(context, toRestore);
         }
 
         private static void Patch(Harmony harmony)
@@ -82,7 +91,14 @@
                 return;
             }
 
-            _poisonousRatConfig ??= CreatePoisonousRatConfig(config);
+            if (_poisonousRatConfig == null && !_poisonousRatConfigFailed)
+            {
+                // Built once per game; if it cannot be built, summoned Rats stay plain for this game
+                // instead of retrying (and logging) on every Rat.
+                _poisonousRatConfig = CreatePoisonousRatConfig(config);
+                _poisonousRatConfigFailed = _poisonousRatConfig == null;
+            }
+
             if (_poisonousRatConfig != null)
             {
                 config = _poisonousRatConfig;
@@ -121,12 +137,29 @@
             }
         }
 
-        private static Dictionary<AbilityKey, List<BoardPieceId>> ReplaceAbilities(
-            Context context,
-            Dictionary<AbilityKey, List<BoardPieceId>> replacements)
+        /// <summary>
+        /// Puts the game's own lists back exactly as they were, without the summon filter: the filter is for
+        /// the ruleset's lists, and running the game's lists through it logged misleading warnings and could
+        /// leave the ruleset's list in place.
+        /// </summary>
+        private static void RestoreAbilities(Context context, Dictionary<AbilityKey, List<BoardPieceId>> originals)
         {
-            var originals = new Dictionary<AbilityKey, List<BoardPieceId>>();
+            foreach (var original in originals)
+            {
+                var pieces = original.Value.ToArray();
+                context.AbilityFactory.LoadAbility(original.Key).OnLoaded(ability => ability.randomPieceList = pieces);
+            }
+        }
 
+        /// <summary>
+        /// Replaces each configured ability's list, recording the game's own list in <paramref name="originals"/>
+        /// the first time only, so a second call before a restore never records the ruleset's list as original.
+        /// </summary>
+        private static void ReplaceAbilities(
+            Context context,
+            Dictionary<AbilityKey, List<BoardPieceId>> replacements,
+            Dictionary<AbilityKey, List<BoardPieceId>> originals)
+        {
             foreach (var replacement in replacements)
             {
                 var abilityPromise = context.AbilityFactory.LoadAbility(replacement.Key);
@@ -157,22 +190,31 @@
                         return;
                     }
 
-                    originals[replacement.Key] = ability.randomPieceList.ToList();
+                    if (!originals.ContainsKey(replacement.Key))
+                    {
+                        originals[replacement.Key] = ability.randomPieceList.ToList();
+                    }
+
                     ability.randomPieceList = availablePieces.ToArray();
                 });
             }
-
-            // Theoretically, there can be a race condition as there's no guarantee the promise above is fulfilled by
-            // the return value is used. Realistically, there's no concern since the value isn't used until after the
-            // promise has long been fulfilled.
-            return originals;
         }
 
         private static bool IsSpawnable(BoardPieceId pieceId)
         {
-            var lowQuality = BoardPieceRegistry.Instance != null &&
-                Traverse.Create(BoardPieceRegistry.Instance).Field<bool>("spawnLQAddressables").Value;
-            var assetKey = pieceId.ToString().ToLowerInvariant() + (lowQuality ? "LQ" : string.Empty);
+            var baseKey = pieceId.ToString().ToLowerInvariant();
+            if (BoardPieceRegistry.Instance == null)
+            {
+                // Not known yet whether the game spawns the high or low quality model, so either counts.
+                return HasModel(baseKey) || HasModel(baseKey + "LQ");
+            }
+
+            var lowQuality = Traverse.Create(BoardPieceRegistry.Instance).Field<bool>("spawnLQAddressables").Value;
+            return HasModel(baseKey + (lowQuality ? "LQ" : string.Empty));
+        }
+
+        private static bool HasModel(string assetKey)
+        {
             foreach (var locator in Addressables.ResourceLocators)
             {
                 if (locator.Locate(assetKey, typeof(GameObject), out var locations) && locations != null && locations.Count > 0)

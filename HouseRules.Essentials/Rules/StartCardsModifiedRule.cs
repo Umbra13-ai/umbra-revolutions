@@ -127,7 +127,11 @@
                 var skipReplenishing = false;
                 if (!_context.AbilityFactory.TryGetAbility(value.AbilityKey, out Ability ability))
                 {
-                    throw new Exception("Failed to get ability prefab from ability key while attempting to replenish hand!");
+                    // The card's ability is still loading (cards created by key load in the background).
+                    // Like the game's own RestoreReplenishable, leave this card for now and try again next
+                    // turn, instead of throwing out of the start of the turn.
+                    HouseRulesEssentialsBase.LogDebug($"StartCardsModified: {value.AbilityKey} is still loading; it replenishes next turn.");
+                    continue;
                 }
 
                 int j = 0;

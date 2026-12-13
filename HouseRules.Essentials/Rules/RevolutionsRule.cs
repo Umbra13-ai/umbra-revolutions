@@ -102,12 +102,19 @@
 
             if (piece.boardPieceId == BoardPieceId.HeroHunter)
             {
+                // As in the next-turn grant, the Hunter's Zap makes way for the new card. Only a replenishable
+                // Zap counts toward the hand's replenishable cards, so only that one lowers the count; a
+                // one-time Zap removed with it must not shrink the Hunter's hand limit.
                 for (var i = piece.inventory.Items.Count - 1; i >= 0; i--)
                 {
-                    if (piece.inventory.Items[i].AbilityKey == AbilityKey.Zap)
+                    var item = piece.inventory.Items[i];
+                    if (item.AbilityKey == AbilityKey.Zap)
                     {
                         piece.inventory.Items.RemoveAt(i);
-                        Traverse.Create(piece.inventory).Field<int>("numberOfReplenishableCards").Value -= 1;
+                        if (item.IsReplenishable)
+                        {
+                            Traverse.Create(piece.inventory).Field<int>("numberOfReplenishableCards").Value -= 1;
+                        }
                     }
                 }
             }

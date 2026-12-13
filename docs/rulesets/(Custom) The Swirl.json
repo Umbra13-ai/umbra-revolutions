@@ -1,5 +1,6 @@
 {
   "Name": "(Custom) The Swirl",
+  "Displayname": "(Custom) The Swirl",
   "Description": "Only poison, fireballs and vortexes. Health and POIs aplenty, but must defeat all enemies to escape.",
   "Longdesc": "",
   "Rules": [
@@ -8,7 +9,7 @@
       "Config": {
         "HeroBarbarian": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
@@ -18,7 +19,7 @@
         ],
         "HeroBard": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
@@ -28,7 +29,7 @@
         ],
         "HeroGuardian": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
@@ -38,17 +39,17 @@
         ],
         "HeroHunter": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           }
         ],
         "HeroRogue": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
@@ -58,7 +59,7 @@
         ],
         "HeroSorcerer": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
@@ -68,7 +69,7 @@
         ],
         "HeroWarlock": [
           {
-            "Card": "VortexDust",
+            "Card": "Implosion",
             "ReplenishFrequency": 1
           },
           {
@@ -164,15 +165,12 @@
         "FloorOneHealingFountains": 2,
         "FloorOneLootChests": 10,
         "FloorOnePotionStand": 1,
-        "FloorOneElvenSummoners": 0,
         "FloorTwoHealingFountains": 4,
         "FloorTwoLootChests": 12,
         "FloorTwoPotionStand": 2,
-        "FloorTwoElvenSummoners": 0,
         "FloorThreeHealingFountains": 4,
         "FloorThreeLootChests": 10,
-        "FloorThreePotionStand": 2,
-        "FloorThreeElvenSummoners": 0
+        "FloorThreePotionStand": 2
       }
     },
     {
@@ -183,11 +181,15 @@
         "VigorPotion": 1,
         "DamageResistPotion": 1,
         "ExtraActionPotion": 1,
-        "ExtraActionPotion": 1
+        "FreeAP": 1
       }
     },
     {
       "Rule": "EnemyRespawnDisabled",
+      "Config": true
+    },
+    {
+      "Rule": "LevelExitLockedUntilAllEnemiesDefeated",
       "Config": true
     }
   ]

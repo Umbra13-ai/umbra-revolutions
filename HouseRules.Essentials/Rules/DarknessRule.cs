@@ -73,26 +73,17 @@
             _playerPieces = turnQueue.GetPlayerPieces();
         }
 
-        private static void LevelLoaderAndInitializer_GetFloorTileEffects_Postfix(out float prob, out List<TileEffect> list)
+        private static void LevelLoaderAndInitializer_GetFloorTileEffects_Postfix(ref float prob, ref List<TileEffect> list)
         {
+            // This patch is installed whenever the mod loads, so it must leave the floor's own tile effects
+            // (from the level data) alone unless this rule is part of the running ruleset.
             if (!_isActivated)
             {
-                if (MotherbrainGlobalVars.CurrentConfig == GameConfigType.Forest)
-                {
-                    prob = 0.1f;
-                    list = new List<TileEffect> { TileEffect.Water };
-                }
-                else
-                {
-                    prob = 0f;
-                    list = new List<TileEffect> { };
-                }
+                return;
             }
-            else
-            {
-                prob = 0.2f;
-                list = new List<TileEffect> { TileEffect.Acid };
-            }
+
+            prob = 0.2f;
+            list = new List<TileEffect> { TileEffect.Acid };
         }
 
         private static void MotherTracker_TrackUnitDefeated_Prefix(Piece defeatedUnit, Piece attackerUnit)

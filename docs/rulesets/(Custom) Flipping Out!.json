@@ -1,5 +1,6 @@
 {
   "Name": "(Custom) Flipping Out!",
+  "Displayname": "(Custom) Flipping Out!",
   "Description": "Coin Flips ONLY! BIG ENEMIES! Heads... or tails?",
   "Longdesc": "",
   "Rules": [
@@ -20,14 +21,11 @@
         "FloorOneMerchant": 0,
         "FloorOneLootChests": 9,
         "FloorOneGoldMaxAmount": 0,
-        "FloorOneElvenSummoners": 0,
         "FloorTwoHealingFountains": 1,
         "FloorTwoPotionStand": 0,
         "FloorTwoMerchant": 0,
         "FloorTwoLootChests": 9,
-        "FloorTwoGoldMaxAmount": 0,
-        "FloorTwoElvenSummoners": 0,
-        "FloorThreeElvenSummoners": 0
+        "FloorTwoGoldMaxAmount": 0
       }
     },
     {
@@ -409,7 +407,7 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "SplittingArrow",
+            "Card": "Exterminate",
             "ReplenishFrequency": 0
           },
           {
@@ -417,11 +415,11 @@
             "ReplenishFrequency": 0
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           },
           {
-            "Card": "Arrow",
+            "Card": "HunterArrow",
             "ReplenishFrequency": 1
           }
         ],
