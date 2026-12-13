@@ -44,7 +44,7 @@ MelonLoader support has been removed. It had been phased out and no longer works
 
 The original project's description of the rulesets and gameplay changes follows.
 
-Want to make your own rulesets using my rules? Details here: [HouseRules Revolutions Essentials README](https://github.com/TheGrayAlien/DemeoMods/blob/DemeoRevolutions/HouseRules.Essentials/README.md)
+Want to make your own rulesets using these rules? Details here: [HouseRules Revolutions Essentials README](https://github.com/Umbra13-ai/umbra-revolutions/blob/DemeoRevolutions/HouseRules.Essentials/README.md)
 
 New Rulesets:
 =============
@@ -243,5 +243,3 @@ When the Energy Potion card is used it will give each character 2 extra maximum 
 **`Sorcerer:`**
 - ***Rift Beam*** - Hits everything in a straight line for 5 damage. This includes friendlies.
 
- 
-For video tutorials and gameplay go to [My YouTube](https://www.youtube.com/c/TheGrayAlien/playlists) or for live streams go to [My Twitch](https://www.twitch.tv/demeorevolutions)!
