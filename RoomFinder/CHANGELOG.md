@@ -2,6 +2,8 @@
 
 ## November 2026 (Umbra's fork)
 
+**Works again:** RoomFinder had been broken for about a year in Demeo Revolutions. In Umbra Revolutions 3.2.0 its panel loads in the lobby and lists the open rooms.
+
 **BepInEx only; plain file name.** MelonLoader support has been removed: it had been phased out and no longer works with the current game. With one loader left, the file-name suffix that told the two versions apart has gone too, so the plugin is now `RoomFinder.dll` rather than `RoomFinder.BIE.dll`.
 
 **Before installing, delete the old file.** Remove `RoomFinder.BIE.dll` (and any `RoomFinder.ML.dll`) from `BepInEx/plugins`. If it stays beside the new file, BepInEx loads the plugin twice. Settings in `BepInEx/config` keep their names and are not affected.

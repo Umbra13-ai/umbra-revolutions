@@ -7,6 +7,7 @@ Updated 13 December 2026. This lists the changes in release 3.2.0, compared with
 - **Demeo 1.42 support.** The plugins were rebuilt and adjusted for the current version of the game.
 - **RoomCode 1.3.1:** fixes a bug in the previous version that ignored the first code in the config file.
 - **FreeCamera: mouse camera controls work again** after the 1.42 update. This only matters when playing on a PC without a headset.
+- **RoomFinder works again.** It had been broken for about a year in Demeo Revolutions. In this release its panel loads in the lobby and lists the open rooms.
 - **Energy Potion:** the class ability card now arrives the moment the potion is consumed, not at the next turn.
 
 ## Fixes for problems that could stall or confuse a game
