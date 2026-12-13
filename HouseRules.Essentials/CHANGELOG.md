@@ -2,14 +2,25 @@
 
 ## November 2026 (Umbra's fork)
 
+**Demeo 1.42:** rebuilt and adjusted for the current game.
+
 **Fixes:**
 
+- Hunter: Nature's Call no longer freezes the host's turn. The ruleset summons a Poisonous Rat, which Demeo 1.42 no longer has; it now summons a Rat with the Poisonous Rat's stats and abilities from the ruleset.
+- Level order: the level sequence rules switch themselves off when the game ends, so the next game no longer uses Revolutions' level order under another ruleset or none.
+- Monster scaling: the game's automatic monster scaling, turned off for exact health and attack, is turned back on when the game ends, and adjusted piece properties are restored in reverse order.
+- Area damage: rules that change ability damage now save and restore all four damage numbers (hit, critical, splash, critical splash). Before, splash damage stayed at the ruleset's values in later games.
+- Hunter one-time cards: after using the Freeze Arrow and the Bone from a crit on a level's last action, both are removed. Before, one stayed in the hand.
+- Cards without a stat bonus (Vigor Potion, Free AP) are skipped by the "regain the card if the stat is maxed out" setting instead of throwing errors during setup.
+- Energy Potion: the class ability card arrives the moment the potion is consumed, not at the next turn.
 - Start cards: a card that is still loading at the start of a turn now waits a turn instead of breaking the turn.
 - Floors keep their own tile effects. The Darkness rule changed them in every game, even when it was not in the ruleset.
 - Potion stands: every hero, including guests, now gets a card from the ruleset's potion list, and chest cards are no longer swapped by mistake.
-- Level properties: the number of chests, stands, fountains and traders set for one adventure no longer carries into the next adventure or into games without the ruleset.
+- Level properties: the number of chests, stands, fountains, traders, sellswords, villagers and beggars set for one adventure no longer carries into the next adventure or into games without the ruleset.
 - Energy Potion: the Hunter's hand limit no longer shrinks when the new card replaces a one-time Zap.
 - Summon lists are put back exactly when a game ends.
+
+**Card art:** about 15 cards that Revolutions creates (Grab, Net, Heavy Leap and others) have no picture in Demeo, and the game logged an error for each one every time the host's hand was redrawn, which could cause stutter over Air Link. The plugin now uses a similar card's picture. Host only.
 
 **BepInEx only; plain file name.** MelonLoader support has been removed: it had been phased out and no longer works with the current game. With one loader left, the file-name suffix that told the two versions apart has gone too, so the plugin is now `HouseRules.Essentials.dll` rather than `HouseRules.Essentials.BIE.dll`.
 

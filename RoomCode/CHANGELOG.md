@@ -2,6 +2,8 @@
 
 ## November 2026 (Umbra's fork)
 
+**1.3.1:** fixes the first room code in the config file being skipped, so it is used again.
+
 **BepInEx only; plain file name.** MelonLoader support has been removed: it had been phased out and no longer works with the current game. With one loader left, the file-name suffix that told the two versions apart has gone too, so the plugin is now `RoomCode.dll` rather than `RoomCode.BIE.dll`.
 
 **Before installing, delete the old file.** Remove `RoomCode.BIE.dll` (and any `RoomCode.ML.dll`) from `BepInEx/plugins`. If it stays beside the new file, BepInEx loads the plugin twice. Settings in `BepInEx/config` keep their names and are not affected.
